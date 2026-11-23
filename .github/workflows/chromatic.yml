@@ -37,6 +37,6 @@ jobs:
             echo "::error::Set CHROMATIC_PROJECT_TOKEN to the token for the ui_components web project, not the mobile project."
             exit 1
           fi
-      - run: npm run chromatic
+      - run: npm run chromatic -- --exit-once-uploaded
         env:
           CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
