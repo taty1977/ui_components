@@ -1,9 +1,9 @@
 ﻿import { cva } from 'class-variance-authority';
-import { mapPaletteTones, paletteToneStyles, type PaletteTone } from '../../../themes/paletteTones';
+import { mapPaletteTones, paletteToneStyles } from '../../../themes/paletteTones';
 import { cn } from '../../../utils/cn';
-import { resolveVariantTone } from '../../../types/variants';
+import { resolveVariantTone, type ComponentTone } from '../../../types/variants';
 
-export type InputTone = PaletteTone;
+export type InputTone = ComponentTone;
 export type InputAppearance = 'outlined' | 'filled' | 'standard';
 export type InputVariant = InputAppearance | 'primary' | 'secondary';
 export type InputSize = 'small' | 'normal';

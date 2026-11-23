@@ -86,8 +86,11 @@ const meta = {
       description: 'Disables the input field.',
       table: { category: 'State' },
     },
-    tone: { control: 'select', options: tones },
-    size: { control: 'select', options: ['small', 'normal'] },
+    tone: { control: 'select', options: tones, table: { category: 'Appearance' } },
+    size: { control: 'select', options: ['small', 'normal'], table: { category: 'Layout' } },
+    inputClassName: { control: 'text', table: { category: 'Layout' } },
+    defaultValue: { control: 'text', table: { category: 'Content' } },
+    ref: { control: false, table: { disable: true } },
     showLeftIcon: {
       control: 'boolean',
       description: 'Shows the configured icon inside the input.',

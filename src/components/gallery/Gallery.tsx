@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState, type HTMLAttributes } from 'react';
+import { useCallback, useEffect, useMemo, useState, type HTMLAttributes } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon, LinkIcon, MagnifyingGlassPlusIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../utils/cn';
+import { createHorizontalArrowKeyHandler } from '../../utils/horizontalArrowKeys';
 import Modal from '../modal/Modal';
 import Button from '../button/Button';
 import Link from '../link/Link';
@@ -61,10 +62,14 @@ export default function Gallery({
 }: GalleryProps) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const filteredItems = activeCategory === null ? items : items.filter((item) => item.category === activeCategory);
+  // Stable identities keep changePreview and the document keydown effect from re-running every render.
+  const filteredItems = useMemo(
+    () => (activeCategory === null ? items : items.filter((item) => item.category === activeCategory)),
+    [items, activeCategory],
+  );
   const selectedItem = selectedIndex === null ? undefined : filteredItems[selectedIndex];
   const isOpen = selectedItem !== undefined;
-  const categories = Array.from(new Set(items.map((item) => item.category)));
+  const categories = useMemo(() => Array.from(new Set(items.map((item) => item.category))), [items]);
   const isUnderlineFilter = filterStyle === 'default' || filterStyle === 'underline';
   const changePreview = useCallback(
     (direction: number) => {
@@ -78,15 +83,7 @@ export default function Gallery({
 
   useEffect(() => {
     if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        changePreview(-1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        changePreview(1);
-      }
-    };
+    const handleKeyDown = createHorizontalArrowKeyHandler(changePreview);
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, changePreview]);

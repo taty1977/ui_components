@@ -2,17 +2,17 @@ import { createPortal } from 'react-dom';
 import { useEffect, useId, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../utils/cn';
+import type { ComponentWidth } from '../../types/variants';
 import Heading from '../heading/Heading';
+import IconButton from '../icon-button/IconButton';
 import Paragraph from '../paragraph/Paragraph';
-
-export type ModalSize = 'small' | 'medium' | 'large' | 'full';
 
 interface ModalBaseProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   open: boolean;
   onClose: () => void;
   description?: ReactNode;
   children: ReactNode;
-  size?: ModalSize;
+  size?: ComponentWidth;
   closeOnBackdrop?: boolean;
   showCloseButton?: boolean;
   closeButtonLabel?: string;
@@ -29,10 +29,12 @@ export type ModalProps = ModalBaseProps &
     | { title?: never; ariaLabel: string }
   );
 
-const sizeClasses: Record<ModalSize, string> = {
-  small: 'max-w-sm',
-  medium: 'max-w-xl',
-  large: 'max-w-3xl',
+const sizeClasses: Record<ComponentWidth, string> = {
+  default: 'max-w-xl',
+  auto: 'max-w-fit',
+  sm: 'max-w-sm',
+  md: 'max-w-xl',
+  lg: 'max-w-3xl',
   full: 'max-w-none',
 };
 
@@ -46,7 +48,7 @@ export default function Modal({
   ariaLabel,
   description,
   children,
-  size = 'medium',
+  size = 'md',
   closeOnBackdrop = true,
   showCloseButton = true,
   closeButtonLabel = 'Close dialog',
@@ -153,17 +155,13 @@ export default function Modal({
               </Heading>
             )}
             {showCloseButton && (
-              <button
-                type="button"
+              <IconButton
                 onClick={onClose}
                 aria-label={closeButtonLabel}
-                className={cn(
-                  'ml-auto inline-flex size-9 shrink-0 items-center justify-center rounded-full text-text-primary hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
-                  closeButtonClassName,
-                )}
+                className={cn('ml-auto size-9', closeButtonClassName)}
               >
-                <XMarkIcon aria-hidden="true" className="size-5" />
-              </button>
+                <XMarkIcon className="size-5" />
+              </IconButton>
             )}
           </div>
         )}

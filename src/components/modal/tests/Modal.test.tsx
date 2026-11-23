@@ -20,6 +20,26 @@ describe('Modal', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
+  test('supports the default size', () => {
+    render(
+      <Modal open onClose={vi.fn()} title="Default size" size="default">
+        Content
+      </Modal>,
+    );
+
+    expect(screen.getByRole('dialog', { name: 'Default size' })).toHaveClass('max-w-xl');
+  });
+
+  test('supports the shared auto width', () => {
+    render(
+      <Modal open onClose={vi.fn()} title="Auto width" size="auto">
+        Content
+      </Modal>,
+    );
+
+    expect(screen.getByRole('dialog', { name: 'Auto width' })).toHaveClass('max-w-fit');
+  });
+
   test('closes on Escape and restores focus to the opener', () => {
     const ModalHarness = () => {
       const [open, setOpen] = useState(false);

@@ -11,9 +11,11 @@ import {
 } from 'react';
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/24/solid';
 import { cn } from '../../utils/cn';
-import Paragraph from '../paragraph/Paragraph';
+import { createActivationKeyHandler } from '../../utils/activationKeys';
+import { createEscapeKeyHandler } from '../../utils/escapeKey';
 import { mapPaletteTones } from '../../themes/paletteTones';
 import { LabelText } from '../shared/fields/LabelText';
+import { FieldMessage, resolveFieldMessage } from '../shared/fields/FieldMessage';
 import { FieldNotch } from '../shared/fields/FieldNotch';
 import {
   fieldStyles,
@@ -73,9 +75,12 @@ export default function Select({
   const showLabel = floating || !placeholder;
   const outlinedFloating = Boolean(label && floating && appearance === 'outlined');
   const notched = Boolean(outlinedFloating);
-  const message = error ?? helperText;
-  const messageId = `${selectId}-${error ? 'error' : 'helper'}`;
-  const description = [describedBy, message && messageId].filter(Boolean).join(' ') || undefined;
+  const { messageId, describedBy: description } = resolveFieldMessage({
+    fieldId: selectId,
+    error,
+    helperText,
+    describedBy,
+  });
   const [notchWidth, setNotchWidth] = useState<number>();
   const labelRef = useRef<HTMLLabelElement>(null);
   const labelTone = resolveFieldLabelTone({ disabled: props.disabled, error, active: open, accent });
@@ -95,6 +100,11 @@ export default function Select({
     }
     trigger.current?.focus();
   };
+  const closeOnEscape = createEscapeKeyHandler(() => setOpen(false));
+  const closeAndRefocusOnEscape = createEscapeKeyHandler(() => {
+    setOpen(false);
+    trigger.current?.focus();
+  });
   return (
     <div
       className={cn('relative w-full max-w-sm font-sans', className)}
@@ -157,7 +167,7 @@ export default function Select({
         )}
         onClick={() => setOpen((previous) => !previous)}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') setOpen(false);
+          closeOnEscape(event);
           if (event.key === 'ArrowDown') {
             event.preventDefault();
             setOpen(true);
@@ -225,6 +235,7 @@ export default function Select({
           {options.map((option) => {
             const optionValue = String(option.props.value ?? '');
             const selected = optionValue !== '' && optionValue === selectedValue;
+            const selectOnActivation = createActivationKeyHandler(() => selectValue(optionValue));
             return (
               <li
                 key={optionValue}
@@ -242,14 +253,8 @@ export default function Select({
                   if (!option.props.disabled) selectValue(optionValue);
                 }}
                 onKeyDown={(event) => {
-                  if (!option.props.disabled && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault();
-                    selectValue(optionValue);
-                  }
-                  if (event.key === 'Escape') {
-                    setOpen(false);
-                    trigger.current?.focus();
-                  }
+                  if (!option.props.disabled) selectOnActivation(event);
+                  closeAndRefocusOnEscape(event);
                 }}
               >
                 {option.props.children}
@@ -261,18 +266,7 @@ export default function Select({
           })}
         </ul>
       )}
-      {message && (
-        <Paragraph
-          variant="body2"
-          tone={error ? 'error' : 'muted'}
-          id={messageId}
-          role={error ? 'alert' : undefined}
-          aria-live="polite"
-          className="mt-1 leading-[inherit]"
-        >
-          {message}
-        </Paragraph>
-      )}
+      <FieldMessage id={messageId} error={error} helperText={helperText} />
     </div>
   );
 }

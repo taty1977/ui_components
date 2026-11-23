@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useState, type TextareaHTMLAttributes } from 'react';
+import { useEffect, useId, useRef, useState, type TextareaHTMLAttributes, type Ref } from 'react';
 import { cn } from '../../utils/cn';
-import Paragraph from '../paragraph/Paragraph';
 import { LabelText } from '../shared/fields/LabelText';
+import { FieldMessage, resolveFieldMessage } from '../shared/fields/FieldMessage';
 import { FieldNotch } from '../shared/fields/FieldNotch';
 import {
   fieldStyles,
@@ -10,7 +10,6 @@ import {
   fieldInputClasses,
   toneClasses,
   resolveFieldLabelTone,
-  errorClasses,
   type InputVariant,
   type InputTone,
   type InputSize,
@@ -18,6 +17,7 @@ import {
 
 export type TextareaVariant = InputVariant;
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  ref?: Ref<HTMLTextAreaElement>;
   label?: string;
   helperText?: string;
   error?: string;
@@ -40,8 +40,12 @@ export default function Textarea({
   const generatedId = useId();
   const { appearance, accent } = resolveFieldVariant(variant, tone, error);
   const fieldId = id ?? generatedId;
-  const message = error ?? helperText;
-  const messageId = `${fieldId}-${error ? 'error' : 'helper'}`;
+  const { messageId, describedBy: mergedDescribedBy } = resolveFieldMessage({
+    fieldId,
+    error,
+    helperText,
+    describedBy,
+  });
   const labelRef = useRef<HTMLLabelElement>(null);
   const [notchWidth, setNotchWidth] = useState<number>();
   const [focused, setFocused] = useState(false);
@@ -100,7 +104,7 @@ export default function Textarea({
           value={props.value}
           defaultValue={props.defaultValue}
           aria-invalid={error ? true : props['aria-invalid']}
-          aria-describedby={[describedBy, message && messageId].filter(Boolean).join(' ') || undefined}
+          aria-describedby={mergedDescribedBy}
           className={cn(
             fieldInputClasses,
             'min-h-12 resize-y',
@@ -123,18 +127,7 @@ export default function Textarea({
           }}
         />
       </div>
-      {message && (
-        <Paragraph
-          variant="body2"
-          tone={error ? 'error' : 'muted'}
-          id={messageId}
-          role={error ? 'alert' : undefined}
-          aria-live="polite"
-          className={cn('leading-[inherit]', error ? errorClasses : 'mt-1')}
-        >
-          {message}
-        </Paragraph>
-      )}
+      <FieldMessage id={messageId} error={error} helperText={helperText} />
     </div>
   );
 }

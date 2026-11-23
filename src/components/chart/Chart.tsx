@@ -2,7 +2,8 @@ import React, { useCallback, useId, useLayoutEffect, useMemo, useRef, useState }
 import { cn } from '../../utils/cn';
 import Paragraph from '../paragraph/Paragraph';
 import { a11yProps } from '../../utils/a11yProps';
-import { paletteTones, toneVar, type PaletteTone } from '../../themes/paletteTones';
+import { paletteTones, toneVar } from '../../themes/paletteTones';
+import type { ComponentTone } from '../../types/variants';
 import Heading from '../heading/Heading';
 import {
   ResponsiveContainer,
@@ -41,7 +42,7 @@ export interface ChartDataItem {
 export interface ChartProps {
   type?: 'line' | 'bar' | 'area' | 'pie';
   /** Leading default series color */
-  tone?: PaletteTone;
+  tone?: ComponentTone;
   data: ChartDataItem[];
   /** Series configuration for lines/bars/areas or pie dataKey */
   series: ChartSeries[];
@@ -75,7 +76,7 @@ export interface ChartProps {
   className?: string;
 }
 
-const getTonePalette = (tone: PaletteTone) =>
+const getTonePalette = (tone: ComponentTone) =>
   [tone, ...paletteTones.filter((entry) => entry !== tone)].map((entry) => toneVar(entry, 'graphic'));
 
 function ChartLabel({

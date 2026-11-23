@@ -1,10 +1,11 @@
 import React from 'react';
 import { Bars3Icon, PlusIcon } from '@heroicons/react/24/solid';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants } from '../../../types/variants';
 import { Accordion } from '../Accordion';
 
 const tones = paletteTones;
-const appearances = ['default', 'label', 'outline', 'text'];
+const appearances = componentAppearanceVariants;
 const Frame = ({ children }) => <div className="grid max-w-80 gap-6">{children}</div>;
 
 const accordionItems = [
@@ -24,7 +25,7 @@ const baseArgs = {
 
 export default {
   component: Accordion,
-  title: 'Data Display/Accordion',
+  title: 'Surface/Accordion',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

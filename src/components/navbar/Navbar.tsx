@@ -1,6 +1,8 @@
 import { useEffect, useId, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../utils/cn';
+import { createEscapeKeyHandler } from '../../utils/escapeKey';
+import IconButton from '../icon-button/IconButton';
 import Link from '../link/Link';
 
 export interface NavbarLink {
@@ -30,9 +32,7 @@ export default function Navbar({
 
   useEffect(() => {
     if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
+    const handleKeyDown = createEscapeKeyHandler(() => setOpen(false));
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [open]);
@@ -78,16 +78,16 @@ export default function Navbar({
           {renderLinks()}
         </nav>
 
-        <button
-          type="button"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-text-primary hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current [@container(min-width:768px)]:hidden"
+        <IconButton
+          shape="square"
+          className="size-11 [@container(min-width:768px)]:hidden"
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
           aria-controls={mobileNavId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? <XMarkIcon aria-hidden="true" className="size-6" /> : <Bars3Icon aria-hidden="true" className="size-6" />}
-        </button>
+          {open ? <XMarkIcon className="size-6" /> : <Bars3Icon className="size-6" />}
+        </IconButton>
       </div>
 
       {open && (

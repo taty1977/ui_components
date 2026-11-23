@@ -24,8 +24,10 @@ describe('Drawer', () => {
       'rounded-none',
       'overflow-y-auto',
     );
-    expect(dialog.style.width).toBe(anchor === 'left' || anchor === 'right' ? '360px' : '100%');
-    expect(dialog.style.height).toBe(anchor === 'left' || anchor === 'right' ? '100%' : '240px');
+    const isSideDrawer = anchor === 'left' || anchor === 'right';
+    expect(dialog.style.width).toBe(isSideDrawer ? '360px' : '');
+    expect(dialog.style.height).toBe(isSideDrawer ? '' : '240px');
+    expect(dialog).toHaveClass(isSideDrawer ? 'h-full' : 'w-full');
   });
 
   test('is hidden when closed', () => {
@@ -46,7 +48,7 @@ describe('Drawer', () => {
     const dialog = screen.getByRole('dialog', { name: 'Navigation' });
     expect(dialog).toHaveAttribute('data-anchor', 'left');
     expect(dialog.style.width).toBe('320px');
-    expect(dialog.style.height).toBe('100%');
+    expect(dialog).toHaveClass('h-full');
   });
 
   test('preserves explicit style and class overrides', () => {

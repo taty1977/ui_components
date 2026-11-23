@@ -1,23 +1,32 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { cn } from '../../utils/cn';
-import { componentVariantAppearances, resolveVariantTone, type ComponentVariant } from '../../types/variants';
-import { toneClasses, type ButtonTone } from '../button/button.styles';
+import {
+  componentVariantAppearances,
+  resolveVariantTone,
+  type ComponentTone,
+  type ComponentSize,
+  type ComponentVariant,
+  type ControlShape,
+} from '../../types/variants';
+import { toneClasses } from '../button/button.styles';
 
-export type IconButtonSize = 'small' | 'medium' | 'large';
-export type IconButtonShape = 'circular' | 'square';
+export type IconButtonSize = ComponentSize;
+export type IconButtonShape = ControlShape;
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+  ref?: Ref<HTMLButtonElement>;
   children: ReactNode;
   size?: IconButtonSize;
   shape?: IconButtonShape;
   variant?: ComponentVariant;
-  tone?: ButtonTone;
+  tone?: ComponentTone;
 }
 
-const sizeClasses: Record<IconButtonSize, string> = {
-  small: 'size-8',
-  medium: 'size-10',
-  large: 'size-12',
+const sizeClasses: Record<ComponentSize, string> = {
+  default: 'size-10',
+  sm: 'size-8',
+  md: 'size-10',
+  lg: 'size-12',
 };
 
 const neutralAppearanceClasses: Record<ComponentVariant, string> = {
@@ -32,7 +41,7 @@ const neutralAppearanceClasses: Record<ComponentVariant, string> = {
 export default function IconButton({
   children,
   className,
-  size = 'medium',
+  size = 'md',
   shape = 'circular',
   variant = 'text',
   tone,

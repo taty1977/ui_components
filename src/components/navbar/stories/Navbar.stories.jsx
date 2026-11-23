@@ -10,7 +10,7 @@ const links = [
 ];
 
 export default {
-  title: 'Navigation/Navbar',
+  title: 'Surface/Navbar',
   component: Navbar,
   tags: ['autodocs'],
   parameters: {

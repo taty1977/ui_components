@@ -41,7 +41,7 @@ export function Accordion({
     toneClasses[accent][appearance],
     'font-medium',
     // Solid focus outlines must match the text, not the tone.
-    appearance === 'solid' && 'focus-visible:outline-current',
+    appearance === 'default' && 'focus-visible:outline-current',
   );
   const panelClasses = cn(
     'border-t border-border-subtle bg-background-surface px-4 text-text-secondary',

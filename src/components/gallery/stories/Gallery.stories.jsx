@@ -93,7 +93,7 @@ const items = [
 ];
 
 export default {
-  title: 'Data Display/Gallery',
+  title: 'Layout/Gallery',
   component: Gallery,
   tags: ['autodocs'],
   parameters: {

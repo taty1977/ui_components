@@ -5,7 +5,7 @@ import { themeModes } from '../src/themes/themeTokens';
 const frames = { fluid: '100%', mobile: '390px', tablet: '768px', laptop: '1024px', desktop: '1280px' };
 export const parameters = {
   layout: 'padded',
-  options: { storySort: { order: ['All Components'] } },
+  options: { storySort: { order: ['Design System', 'Inputs', 'Data Display', 'Feedback', 'Surface', 'Navigation', 'Layout'] } },
 };
 export const initialGlobals = { theme: 'pulse', responsiveFrame: 'fluid' };
 export const globalTypes = {

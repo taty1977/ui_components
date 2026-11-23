@@ -5,16 +5,28 @@ describe('IconButton', () => {
   test('renders an accessible icon button with the requested size and shape', () => {
     const onClick = vi.fn();
     render(
-      <IconButton aria-label="More actions" onClick={onClick} size="large" shape="square">
+      <IconButton aria-label="More actions" onClick={onClick} size="lg" shape="square">
         <span>More</span>
       </IconButton>,
     );
 
     const button = screen.getByRole('button', { name: 'More actions' });
-    expect(button).toHaveAttribute('data-size', 'large');
+    expect(button).toHaveAttribute('data-size', 'lg');
     expect(button).toHaveAttribute('data-shape', 'square');
     fireEvent.click(button);
     expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  test('supports the default size', () => {
+    render(
+      <IconButton aria-label="More actions" size="default">
+        <span>More</span>
+      </IconButton>,
+    );
+
+    const button = screen.getByRole('button', { name: 'More actions' });
+    expect(button).toHaveAttribute('data-size', 'default');
+    expect(button).toHaveClass('size-10');
   });
 
   test.each(['default', 'label', 'outline', 'text'] as const)('supports the %s variant and tone', (variant) => {

@@ -2,9 +2,10 @@ import React from 'react';
 import { fn } from 'storybook/test';
 import { Button } from '../../button';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants } from '../../../types/variants';
 import Card from '../Card';
 
-const variants = ['default', 'label', 'outline', 'text'];
+const variants = componentAppearanceVariants;
 const Frame = ({ children }) => <div className="grid w-full max-w-2xl gap-6">{children}</div>;
 const renderCard = (args) => (
   <Frame>
@@ -13,7 +14,7 @@ const renderCard = (args) => (
 );
 
 export default {
-  title: 'Data Display/Card',
+  title: 'Surface/Card',
   component: Card,
   tags: ['autodocs'],
   parameters: {

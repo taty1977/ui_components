@@ -9,16 +9,15 @@ import {
 import { XMarkIcon } from '@heroicons/react/24/solid';
 import { cn } from '../../utils/cn';
 import { createListboxKeyDownHandler } from '../../utils/listboxKeyboard';
-import Paragraph from '../paragraph/Paragraph';
 import {
   resolveFieldVariant,
   fieldCenterAlignmentClasses,
-  errorClasses,
   optionListClasses,
   type InputVariant,
   type InputTone,
   type InputSize,
 } from '../shared/fields/field.styles';
+import { FieldMessage, resolveFieldMessage } from '../shared/fields/FieldMessage';
 import { TextFieldControl } from '../shared/fields/TextFieldControl';
 
 export type AutocompleteVariant = InputVariant | 'default';
@@ -67,8 +66,12 @@ export default function Autocomplete({
   const { appearance, accent } = resolveFieldVariant(variant === 'default' ? 'outlined' : variant, tone, error);
   const inputId = id ?? generatedId;
   const listId = `${inputId}-options`;
-  const message = error ?? helperText;
-  const messageId = `${inputId}-${error ? 'error' : 'helper'}`;
+  const { messageId, describedBy: mergedDescribedBy } = resolveFieldMessage({
+    fieldId: inputId,
+    error,
+    helperText,
+    describedBy,
+  });
   const [localValue, setLocalValue] = useState(() => String(value ?? defaultValue ?? ''));
   const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
@@ -119,7 +122,7 @@ export default function Autocomplete({
           'aria-expanded': filtered.length > 0,
           'aria-controls': listId,
           'aria-activedescendant': filtered[activeIndex] ? `${listId}-${activeIndex}` : undefined,
-          'aria-describedby': [describedBy, message && messageId].filter(Boolean).join(' ') || undefined,
+          'aria-describedby': mergedDescribedBy,
           'aria-invalid': error ? true : props['aria-invalid'],
           value: currentValue,
           onChange: (event) => {
@@ -185,18 +188,7 @@ export default function Autocomplete({
           ))}
         </ul>
       )}
-      {message && (
-        <Paragraph
-          variant="body2"
-          tone={error ? 'error' : 'muted'}
-          id={messageId}
-          role={error ? 'alert' : undefined}
-          aria-live="polite"
-          className={cn('leading-[inherit]', error ? errorClasses : 'mt-1')}
-        >
-          {message}
-        </Paragraph>
-      )}
+      <FieldMessage id={messageId} error={error} helperText={helperText} />
     </div>
   );
 }

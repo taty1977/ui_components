@@ -2,6 +2,7 @@ import React from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { ChevronDownIcon, EllipsisHorizontalIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants } from '../../../types/variants';
 import Menu from '../Menu';
 
 const edit = fn();
@@ -10,7 +11,7 @@ const items = [
   { label: 'Duplicate' },
   { label: 'Delete', icon: <TrashIcon className="size-5" />, dividerBefore: true },
 ];
-const variants = ['default', 'label', 'outline', 'text'];
+const variants = componentAppearanceVariants;
 const Frame = ({ children }) => <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
 const MenuFrame = ({ children }) => <div className="flex min-h-56 items-start justify-end">{children}</div>;
 const renderMenu = (args) => (

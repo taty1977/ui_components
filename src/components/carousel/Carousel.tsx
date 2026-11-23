@@ -7,9 +7,14 @@ import {
   HeartIcon,
 } from '@heroicons/react/24/solid';
 import { cn } from '../../utils/cn';
+import { createActivationKeyHandler } from '../../utils/activationKeys';
 import type { Breakpoint } from '../../utils/breakpoints';
-import type { PaletteTone } from '../../themes/paletteTones';
-import { componentVariantAppearances, resolveVariantTone, type ComponentVariant } from '../../types/variants';
+import {
+  componentVariantAppearances,
+  resolveVariantTone,
+  type ComponentTone,
+  type ComponentVariant,
+} from '../../types/variants';
 import Modal from '../modal/Modal';
 import { toneClasses } from '../button/button.styles';
 import { toneTextClasses } from '../shared/fields/field.styles';
@@ -29,7 +34,7 @@ export interface CarouselProps {
   likeButton?: boolean;
   breakpoint?: Breakpoint;
   variant?: CarouselVariant;
-  tone?: PaletteTone;
+  tone?: ComponentTone;
   initialIndex?: number;
   onImageChange?: (index: number, image: CarouselImageItem) => void;
   showThumbnails?: boolean;
@@ -230,7 +235,7 @@ export function Carousel({
         <span
           className={cn(
             'absolute left-4 top-4 z-10 rounded-md px-2 py-1 text-12 font-semibold text-misc-bg-white',
-            toneClasses[accent].solid,
+            toneClasses[accent].default,
           )}
         >
           {image.badge}
@@ -261,12 +266,9 @@ export function Carousel({
               'aria-label': `Open image gallery: ${imageAlt(image, index)}`,
               tabIndex: 0,
               onClick: (event: React.MouseEvent<HTMLImageElement>) => openGallery(event.currentTarget),
-              onKeyDown: (event: React.KeyboardEvent<HTMLImageElement>) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  openGallery(event.currentTarget);
-                }
-              },
+              onKeyDown: createActivationKeyHandler((event: React.KeyboardEvent<HTMLImageElement>) =>
+                openGallery(event.currentTarget),
+              ),
             }
           : {})}
       />
@@ -313,7 +315,7 @@ export function Carousel({
                   aria-current={index === offset ? 'true' : undefined}
                   className={cn(
                     'size-2.5 rounded-full border border-border-subtle p-0',
-                    index === offset ? toneClasses[accent].solid : 'bg-background-surface',
+                    index === offset ? toneClasses[accent].default : 'bg-background-surface',
                   )}
                   onClick={() => selectIndex(offset)}
                 />

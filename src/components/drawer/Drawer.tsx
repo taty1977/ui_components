@@ -4,8 +4,8 @@ import Modal, { type ModalProps } from '../modal/Modal';
 
 export type DrawerAnchor = 'left' | 'right' | 'top' | 'bottom';
 // Distribute Omit to preserve Modal's title-or-ariaLabel requirement.
-type WithoutModalSize<Props> = Props extends ModalProps ? Omit<Props, 'size'> : never;
-export type DrawerProps = WithoutModalSize<ModalProps> & {
+type WithoutSize<Props> = Props extends ModalProps ? Omit<Props, 'size'> : never;
+export type DrawerProps = WithoutSize<ModalProps> & {
   anchor?: DrawerAnchor;
   width?: CSSProperties['width'];
   height?: CSSProperties['height'];
@@ -57,13 +57,14 @@ export default function Drawer({
         className={cn('overflow-hidden p-0 sm:p-0', anchorClasses[anchor], className)}
         panelClassName={cn(
           'm-0 max-h-full max-w-full shrink-0 overflow-y-auto overscroll-contain rounded-none font-sans',
+          // Modal's base w-full covers the full-width dimension of top/bottom drawers.
           isSideDrawer && 'h-full',
           panelClassName,
         )}
         style={{
           ...themeStyle,
-          width: isSideDrawer ? width : '100%',
-          height: isSideDrawer ? '100%' : height,
+          // Prop-driven dimensions are runtime values, so they must stay inline.
+          ...(isSideDrawer ? { width } : { height }),
           // Explicit styles take precedence over inherited tokens and dimensions.
           ...style,
         }}

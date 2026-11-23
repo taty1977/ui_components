@@ -2,9 +2,10 @@ import React from 'react';
 import { expect, fn, within } from 'storybook/test';
 import { ArrowRightIcon, PlusIcon } from '@heroicons/react/24/solid';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants, componentWidths } from '../../../types/variants';
 import Button from '../Button';
 
-const variants = ['default', 'label', 'outline', 'text'];
+const variants = componentAppearanceVariants;
 const tones = paletteTones;
 const Frame = ({ children }) => <div className="grid max-w-80 justify-items-start gap-6">{children}</div>;
 const renderButton = (args) => (
@@ -49,7 +50,7 @@ export default {
     },
     shape: { control: 'select', options: ['rectangle', 'pill'], table: { category: 'Appearance' } },
     size: { control: 'select', options: ['sm', 'md', 'lg'], table: { category: 'Layout' } },
-    width: { control: 'select', options: ['auto', 'sm', 'md', 'lg', 'full'], table: { category: 'Layout' } },
+    width: { control: 'select', options: componentWidths, table: { category: 'Layout' } },
     disabled: { control: 'boolean', table: { category: 'State' } },
     className: { control: 'text', table: { category: 'Layout' } },
     onClick: { control: false, description: 'Called when the button is activated.', table: { category: 'Events' } },

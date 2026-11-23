@@ -1,19 +1,19 @@
-import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cn } from '../../utils/cn';
-import Paragraph from '../paragraph/Paragraph';
 import {
   resolveFieldVariant,
   toneTextClasses,
-  errorClasses,
   type InputSize,
   type InputTone,
   type InputVariant,
 } from '../shared/fields/field.styles';
+import { FieldMessage, resolveFieldMessage } from '../shared/fields/FieldMessage';
 import { TextFieldControl } from '../shared/fields/TextFieldControl';
 
 export type { InputSize, InputTone, InputVariant } from '../shared/fields/field.styles';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  ref?: Ref<HTMLInputElement>;
   label?: string;
   helperText?: string;
   error?: string;
@@ -59,9 +59,12 @@ export default function Input({
   const [localValue, setLocalValue] = useState(defaultValue ?? '');
   const floating = String(value ?? localValue).length > 0;
   const { appearance, accent } = resolveFieldVariant(variant, tone, error);
-  const message = error ?? helperText;
-  const messageId = `${inputId}-${error ? 'error' : 'helper'}`;
-  const describedBy = [ariaDescribedBy, message ? messageId : undefined].filter(Boolean).join(' ') || undefined;
+  const { messageId, describedBy } = resolveFieldMessage({
+    fieldId: inputId,
+    error,
+    helperText,
+    describedBy: ariaDescribedBy,
+  });
 
   const outsideIcon = (icon: ReactNode) =>
     handleActions ? (
@@ -131,18 +134,7 @@ export default function Input({
         </div>
         {outsideIconRight && outsideIcon(outsideIconRight)}
       </div>
-      {message && (
-        <Paragraph
-          variant="body2"
-          tone={error ? 'error' : 'muted'}
-          id={messageId}
-          role={error ? 'alert' : undefined}
-          aria-live="polite"
-          className={cn('leading-[inherit]', error ? errorClasses : 'mt-1')}
-        >
-          {message}
-        </Paragraph>
-      )}
+      <FieldMessage id={messageId} error={error} helperText={helperText} />
     </div>
   );
 }

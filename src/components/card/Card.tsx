@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
-import { resolveVariantTone, type ComponentVariant } from '../../types/variants';
-import { toneClasses, type ButtonTone } from '../button/button.styles';
+import { resolveVariantTone, type ComponentTone, type ComponentVariant } from '../../types/variants';
+import { toneClasses } from '../button/button.styles';
 import { bodyTextClasses } from '../../utils/text.styles';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
@@ -9,7 +9,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   description?: ReactNode;
   actions?: ReactNode;
   variant?: ComponentVariant;
-  tone?: ButtonTone;
+  tone?: ComponentTone;
   headerClassName?: string;
   contentClassName?: string;
 }
@@ -35,8 +35,8 @@ export default function Card({
       tone !== undefined && styles.label,
       tone !== undefined && 'text-text-primary',
     ),
-    primary: styles.solid,
-    secondary: styles.solid,
+    primary: styles.default,
+    secondary: styles.default,
     label: styles.label,
     outline: cn(styles.outline, 'bg-background-surface'),
     text: 'border-0 bg-transparent shadow-none',

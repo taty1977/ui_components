@@ -9,8 +9,13 @@ import {
 } from 'react';
 import { cn } from '../../utils/cn';
 import type { Breakpoint } from '../../utils/breakpoints';
-import { mapPaletteTones, toneVar, type PaletteTone } from '../../themes/paletteTones';
-import { componentVariantAppearances, resolveVariantTone, type ComponentVariant } from '../../types/variants';
+import { mapPaletteTones, toneVar } from '../../themes/paletteTones';
+import {
+  componentVariantAppearances,
+  resolveVariantTone,
+  type ComponentTone,
+  type ComponentVariant,
+} from '../../types/variants';
 import { type InputSize, type InputVariant } from '../shared/fields/field.styles';
 import { toneClasses as buttonToneClasses } from '../button/button.styles';
 import { TablePaginationControls } from './TablePaginationControls';
@@ -41,7 +46,7 @@ export interface TableProps<T> extends TableHTMLAttributes<HTMLTableElement> {
   pagination?: TablePagination;
   emptyMessage?: ReactNode;
   variant?: TableVariant;
-  tone?: PaletteTone;
+  tone?: ComponentTone;
   size?: InputSize | 'default';
   stickyFirstColumn?: boolean;
   stickyLastColumn?: boolean;
@@ -52,7 +57,7 @@ export interface TableProps<T> extends TableHTMLAttributes<HTMLTableElement> {
 }
 const alignClasses = { left: 'text-left', center: 'text-center', right: 'text-right' };
 const appearanceClasses = {
-  solid: 'rounded-md',
+  default: 'rounded-md',
   label: 'rounded-md',
   outline: 'rounded-md border',
   text: 'rounded-md',
@@ -108,7 +113,7 @@ export default function Table<T>({
   const isStickyColumn = (index: number) => isStickyFirstColumn(index) || isStickyLastColumn(index);
   const headerOverlays = {
     label: toneVar(accent, 'surface'),
-    solid: toneVar(accent),
+    default: toneVar(accent),
     outline: 'var(--background-surface)',
     text: 'var(--background-surface)',
   };
@@ -180,7 +185,7 @@ export default function Table<T>({
                       scope="col"
                       style={{
                         ...stickySurface(index, true),
-                        borderColor: appearance === 'solid' ? toneVar(accent, 'contrast') : undefined,
+                        borderColor: appearance === 'default' ? toneVar(accent, 'contrast') : undefined,
                       }}
                       className={cn(
                         cellClasses(column, index),

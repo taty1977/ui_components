@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../utils/cn';
-import { componentVariantAppearances, resolveVariantTone, type ComponentVariant } from '../../types/variants';
-import { toneClasses, type ButtonTone } from '../button/button.styles';
+import { createEscapeKeyHandler } from '../../utils/escapeKey';
+import { createOutsidePointerDownHandler } from '../../utils/outsidePointerDown';
+import { createRovingFocusKeyDownHandler } from '../../utils/rovingFocus';
+import { resolveVariantTone, type ComponentTone, type ComponentVariant } from '../../types/variants';
+import { toneClasses } from '../button/button.styles';
+import Button from '../button/Button';
 
 export interface MenuItem {
   label: ReactNode;
@@ -17,18 +21,22 @@ export interface MenuProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childre
   triggerIcon?: ReactNode;
   triggerAriaLabel?: string;
   variant?: ComponentVariant;
-  tone?: ButtonTone;
+  tone?: ComponentTone;
   disabled?: boolean;
   menuClassName?: string;
 }
 
-const menuAppearanceClasses: Record<ComponentVariant, string> = {
-  default: 'border border-border-subtle bg-background-surface shadow-lg',
-  primary: '',
-  secondary: '',
-  label: '',
-  outline: 'border bg-background-surface shadow-md',
-  text: 'border-0 bg-background-surface shadow-md',
+const enabledMenuItemSelector = '[role="menuitem"]:not(:disabled)';
+
+// Popup chrome per variant; the resolved accent supplies tone colors.
+const menuVariantClasses: Record<ComponentVariant, (accent: ComponentTone) => string> = {
+  default: () => 'border border-border-subtle bg-background-surface shadow-lg',
+  primary: (accent) => toneClasses[accent].default,
+  secondary: (accent) => toneClasses[accent].default,
+  label: (accent) => toneClasses[accent].label,
+  // The popup keeps a solid surface, overriding the outline tone's transparent background.
+  outline: (accent) => cn('shadow-md', toneClasses[accent].outline, 'border bg-background-surface'),
+  text: () => 'border-0 bg-background-surface shadow-md',
 };
 
 export default function Menu({
@@ -47,21 +55,19 @@ export default function Menu({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const appearance = componentVariantAppearances[variant];
   const accent = resolveVariantTone(variant, tone);
 
   useEffect(() => {
     if (!open) return;
-    menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus();
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
+    menuRef.current?.querySelector<HTMLButtonElement>(enabledMenuItemSelector)?.focus();
+    const handlePointerDown = createOutsidePointerDownHandler(
+      () => rootRef.current,
+      () => setOpen(false),
+    );
+    const handleKeyDown = createEscapeKeyHandler(() => {
+      setOpen(false);
+      triggerRef.current?.focus();
+    });
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
@@ -70,39 +76,22 @@ export default function Menu({
     };
   }, [open]);
 
-  const handleMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const menuItems = Array.from(
-      menuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)') ?? [],
-    );
-    if (menuItems.length === 0) return;
-    const currentIndex = menuItems.indexOf(document.activeElement as HTMLButtonElement);
-    let nextIndex: number | undefined;
-    if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % menuItems.length;
-    else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + menuItems.length) % menuItems.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = menuItems.length - 1;
-    if (nextIndex !== undefined) {
-      event.preventDefault();
-      menuItems[nextIndex]?.focus();
-    }
-  };
+  const handleMenuKeyDown = createRovingFocusKeyDownHandler<HTMLDivElement>(() =>
+    Array.from(menuRef.current?.querySelectorAll<HTMLButtonElement>(enabledMenuItemSelector) ?? []),
+  );
 
   return (
     <div {...props} ref={rootRef} className={cn('relative inline-flex font-sans', className)}>
-      <button
+      <Button
         ref={triggerRef}
-        type="button"
+        variant={variant}
+        tone={tone}
         disabled={disabled}
         aria-label={!label ? triggerAriaLabel || 'Open menu' : undefined}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className={cn(
-          'inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-15 font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-45',
-          toneClasses[accent][appearance],
-        )}
-        data-variant={variant}
-        data-tone={accent}
+        className="min-h-10 font-medium"
       >
         {label}
         {triggerIcon && (
@@ -110,7 +99,7 @@ export default function Menu({
             {triggerIcon}
           </span>
         )}
-      </button>
+      </Button>
       {open && (
         <div
           ref={menuRef}
@@ -119,10 +108,7 @@ export default function Menu({
           onKeyDown={handleMenuKeyDown}
           className={cn(
             'absolute right-0 top-full z-50 mt-2 min-w-48 overflow-hidden rounded-md py-1',
-            menuAppearanceClasses[variant],
-            appearance === 'solid' && variant !== 'default' && toneClasses[accent].solid,
-            appearance === 'label' && toneClasses[accent].label,
-            appearance === 'outline' && `${toneClasses[accent].outline} border bg-background-surface`,
+            menuVariantClasses[variant](accent),
             menuClassName,
           )}
           data-variant={variant}

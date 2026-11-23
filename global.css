@@ -1,3 +1,48 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom styles for Storybook Docs argstable component */
+@media (max-width: 640px) {
+  .docblock-argstable.sb-unstyled {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .docblock-argstable.sb-unstyled th,
+  .docblock-argstable.sb-unstyled td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .docblock-argstable.sb-unstyled tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 20;
+    isolation: isolate;
+    min-width: 8rem;
+    background-color: var(--sbdocs-background-color, var(--background-surface, #fff)) !important;
+    background-clip: padding-box;
+    box-shadow:
+      -1px 0 0 var(--sbdocs-background-color, var(--background-surface, #fff)),
+      1px 0 0 var(--border-subtle, rgba(0, 0, 0, 0.12));
+  }
+
+  .docblock-argstable.sb-unstyled thead tr > :first-child {
+    z-index: 21;
+  }
+
+  button[aria-label="Reset controls"],
+  button[aria-label="Resetting controls..."] {
+    position: relative;
+    z-index: 30;
+    isolation: isolate;
+    background-color: var(--sbdocs-background-color, var(--background-surface, #fff)) !important;
+  }
+}

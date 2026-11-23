@@ -2,9 +2,10 @@ import React from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { EllipsisHorizontalIcon, PencilIcon } from '@heroicons/react/24/outline';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants, componentSizes, controlShapes } from '../../../types/variants';
 import IconButton from '../IconButton';
 
-const variants = ['default', 'label', 'outline', 'text'];
+const variants = componentAppearanceVariants;
 const Frame = ({ children }) => <div className="flex flex-wrap items-center gap-6">{children}</div>;
 const renderIconButton = (args) => (
   <Frame>
@@ -13,7 +14,7 @@ const renderIconButton = (args) => (
 );
 
 export default {
-  title: 'Inputs/IconButton',
+  title: 'Inputs/Icon Button',
   component: IconButton,
   tags: ['autodocs'],
   parameters: {
@@ -21,12 +22,12 @@ export default {
     docs: {
       description: {
         component:
-          'A compact icon-only action with circular or square frames, three sizes, and Button-style variants. Omit tone for neutral styling. Always provide aria-label or aria-labelledby: the decorative icon is hidden from assistive technology.',
+          'A compact icon-only action with circular or square frames, three sizes plus a default size, and Button-style variants. Omit tone for neutral styling. Always provide aria-label or aria-labelledby: the decorative icon is hidden from assistive technology.',
       },
     },
   },
   args: {
-    size: 'medium',
+    size: 'md',
     shape: 'circular',
     variant: 'default',
     tone: undefined,
@@ -36,8 +37,8 @@ export default {
     onClick: fn(),
   },
   argTypes: {
-    size: { control: 'select', options: ['small', 'medium', 'large'], table: { category: 'Layout' } },
-    shape: { control: 'select', options: ['circular', 'square'], table: { category: 'Appearance' } },
+    size: { control: 'select', options: componentSizes, table: { category: 'Layout' } },
+    shape: { control: 'select', options: controlShapes, table: { category: 'Appearance' } },
     variant: { control: 'select', options: variants, table: { category: 'Appearance' } },
     tone: {
       control: 'select',
@@ -80,7 +81,7 @@ export const Tones = {
 export const Sizes = {
   render: (args) => (
     <Frame>
-      {['small', 'medium', 'large'].map((size) => (
+      {componentSizes.map((size) => (
         <IconButton {...args} key={size} aria-label={`${size} more actions`} size={size} />
       ))}
     </Frame>
@@ -90,7 +91,7 @@ export const Sizes = {
 export const Shapes = {
   render: (args) => (
     <Frame>
-      {['circular', 'square'].map((shape) => (
+      {controlShapes.map((shape) => (
         <IconButton {...args} key={shape} aria-label={`${shape} actions`} shape={shape} />
       ))}
     </Frame>

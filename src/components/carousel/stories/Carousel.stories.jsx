@@ -1,9 +1,10 @@
 import React from 'react';
 import { fn } from 'storybook/test';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants } from '../../../types/variants';
 import { Carousel } from '../Carousel';
 
-const appearances = ['default', 'label', 'outline', 'text'];
+const appearances = componentAppearanceVariants;
 const tones = paletteTones;
 const Frame = ({ children }) => <div className="grid w-full min-w-0 gap-6">{children}</div>;
 

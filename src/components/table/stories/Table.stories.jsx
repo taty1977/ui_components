@@ -2,6 +2,7 @@ import React from 'react';
 import { fn } from 'storybook/test';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid';
 import { paletteTones } from '../../../themes/paletteTones';
+import { componentAppearanceVariants } from '../../../types/variants';
 import Table from '../Table';
 
 // Shared fixture data keeps every story deterministic and lightweight.
@@ -17,7 +18,7 @@ const statusStyles = {
   Inactive: 'bg-palette-secondary-opacity-light text-palette-secondary-text',
   Pending: 'bg-palette-warning-opacity-light text-palette-warning-text',
 };
-const appearances = ['default', 'label', 'outline', 'text'];
+const appearances = componentAppearanceVariants;
 const tones = paletteTones;
 const Frame = ({ children }) => <div className="grid w-full min-w-0 gap-6">{children}</div>;
 
