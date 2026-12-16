@@ -51,6 +51,7 @@ export default {
     children: { control: false, table: { category: 'Content' } },
     className: { control: 'text', table: { category: 'Layout' } },
     onClick: { control: false, table: { category: 'Events' } },
+    ref: { control: false, table: { disable: true } },
   },
 };
 

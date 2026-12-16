@@ -9,21 +9,41 @@ export default {
   title: 'Data Display/Chip',
   component: Chip,
   tags: ['autodocs'],
-  args: { label: 'React', variant: 'default', tone: 'primary', size: 'md' },
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component:
+          'A compact label for categories, filters, or selections. Chips support appearances, tones, sizes, an optional leading icon, click actions, and removable actions.',
+      },
+    },
+  },
+  args: { label: 'React', variant: 'default', tone: 'primary', size: 'md', disabled: false },
   argTypes: {
-    variant: { control: 'select', options: variants },
-    tone: { control: 'select', options: paletteTones },
-    size: { control: 'select', options: ['sm', 'md'] },
+    label: {
+      control: 'text',
+      table: { category: 'Content' },
+    },
+    variant: { control: 'select', options: variants, table: { category: 'Appearance' } },
+    tone: { control: 'select', options: paletteTones, table: { category: 'Appearance' } },
+    size: { control: 'select', options: ['sm', 'md'], table: { category: 'Layout' } },
     icon: { control: false, table: { category: 'Content' } },
     deleteLabel: { control: 'text', table: { category: 'Accessibility' } },
     disabled: { control: 'boolean', table: { category: 'State' } },
-    onClick: { control: false },
-    onDelete: { control: false },
+    className: { control: 'text', table: { category: 'Layout' } },
+    onClick: { control: false, table: { category: 'Events' } },
+    onDelete: { control: false, table: { category: 'Events' } },
   },
 };
 
-export const Playground = {};
+export const Playground = {
+  parameters: {
+    docs: { description: { story: 'Adjust chip content, appearance, tone, size, and state.' } },
+  },
+};
+
 export const Variants = {
+  parameters: { controls: { exclude: ['variant'] } },
   render: (args) => (
     <div className="flex flex-wrap gap-3">
       {variants.map((variant) => (
@@ -33,6 +53,7 @@ export const Variants = {
   ),
 };
 export const Tones = {
+  parameters: { controls: { exclude: ['tone'] } },
   render: (args) => (
     <div className="flex flex-wrap gap-3">
       {paletteTones.map((tone) => (
@@ -41,4 +62,18 @@ export const Tones = {
     </div>
   ),
 };
-export const Actions = { args: { onClick: fn(), onDelete: fn() } };
+
+export const Sizes = {
+  parameters: { controls: { exclude: ['size'] } },
+  render: (args) => (
+    <div className="flex items-center gap-3">
+      <Chip {...args} size="sm" label="Small" />
+      <Chip {...args} size="md" label="Medium" />
+    </div>
+  ),
+};
+
+export const Actions = {
+  args: { onClick: fn(), onDelete: fn(), deleteLabel: 'Remove React' },
+  render: (args) => <Chip {...args} />,
+};

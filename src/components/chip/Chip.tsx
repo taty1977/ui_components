@@ -7,7 +7,7 @@ import {
   type ComponentVariant,
 } from '../../types/variants';
 import { cn } from '../../utils/cn';
-import { toneClasses } from '../button/button.styles';
+import { toneClasses } from '../shared/toneClasses';
 
 export interface ChipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onClick'> {
   label: string;

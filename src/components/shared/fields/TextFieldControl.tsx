@@ -90,9 +90,7 @@ export function TextFieldControl({
           !disabled && toneClasses[accent],
         )}
       >
-        {notched && notchWidth !== undefined && (
-          <FieldNotch width={notchWidth} accent={accent} disabled={disabled} />
-        )}
+        {notched && notchWidth !== undefined && <FieldNotch width={notchWidth} accent={accent} disabled={disabled} />}
         {label && !showStandardLabel && (
           <LabelText
             ref={labelRef}
@@ -101,12 +99,17 @@ export function TextFieldControl({
             className={cn(
               floatingLabelClasses({ appearance, floating, visible: showLabel, iconLeft: Boolean(iconLeft), size }),
               labelTone,
+              outlinedFloating && 'z-30',
             )}
           >
             {label}
           </LabelText>
         )}
-        {iconLeft && <span aria-hidden="true" className={iconClasses}>{iconLeft}</span>}
+        {iconLeft && (
+          <span aria-hidden="true" className={iconClasses}>
+            {iconLeft}
+          </span>
+        )}
         <input
           {...inputProps}
           className={cn(
@@ -118,7 +121,12 @@ export function TextFieldControl({
           )}
         />
         {/* Actions must remain outside the decorative icon's aria-hidden wrapper. */}
-        {trailingAction || (iconRight && <span aria-hidden="true" className={iconClasses}>{iconRight}</span>)}
+        {trailingAction ||
+          (iconRight && (
+            <span aria-hidden="true" className={iconClasses}>
+              {iconRight}
+            </span>
+          ))}
       </div>
     </>
   );

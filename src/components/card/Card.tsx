@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 import { resolveVariantTone, type ComponentTone, type ComponentVariant } from '../../types/variants';
-import { toneClasses } from '../button/button.styles';
+import { toneClasses } from '../shared/toneClasses';
 import { bodyTextClasses } from '../../utils/text.styles';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {

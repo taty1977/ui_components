@@ -4,7 +4,7 @@ import { createEscapeKeyHandler } from '../../utils/escapeKey';
 import { createOutsidePointerDownHandler } from '../../utils/outsidePointerDown';
 import { createRovingFocusKeyDownHandler } from '../../utils/rovingFocus';
 import { resolveVariantTone, type ComponentTone, type ComponentVariant } from '../../types/variants';
-import { toneClasses } from '../button/button.styles';
+import { toneClasses } from '../shared/toneClasses';
 import Button from '../button/Button';
 
 export interface MenuItem {

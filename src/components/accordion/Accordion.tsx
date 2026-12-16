@@ -3,7 +3,7 @@ import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/solid';
 import { cn } from '../../utils/cn';
 import { componentVariantAppearances, resolveVariantTone, type ComponentVariant } from '../../types/variants';
 import { type InputSize, type InputTone, type InputVariant } from '../shared/fields/field.styles';
-import { toneClasses } from '../button/button.styles';
+import { toneClasses } from '../shared/toneClasses';
 export type AccordionVariant = InputVariant | ComponentVariant;
 export type AccordionIconPosition = 'left' | 'right';
 export interface AccordionProps {

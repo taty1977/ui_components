@@ -61,6 +61,7 @@ export default {
     },
     iconLeft: { table: { disable: true } },
     iconRight: { table: { disable: true } },
+    ref: { control: false, table: { disable: true } },
   },
 };
 export const Playground = {

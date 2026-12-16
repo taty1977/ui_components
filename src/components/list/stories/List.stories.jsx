@@ -9,6 +9,14 @@ export default {
   component: List,
   tags: ['autodocs'],
   args: { dense: false },
+  argTypes: {
+    dense: {
+      control: 'boolean',
+      description: 'Reduces list item spacing.',
+      table: { category: 'Layout' },
+    },
+    className: { control: 'text', table: { category: 'Layout' } },
+  },
 };
 
 export const Playground = {

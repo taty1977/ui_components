@@ -16,7 +16,7 @@ import {
   type ComponentVariant,
 } from '../../types/variants';
 import Modal from '../modal/Modal';
-import { toneClasses } from '../button/button.styles';
+import { toneClasses } from '../shared/toneClasses';
 import { toneTextClasses } from '../shared/fields/field.styles';
 
 export interface CarouselImageItem {

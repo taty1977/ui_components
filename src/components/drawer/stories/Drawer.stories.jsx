@@ -67,6 +67,15 @@ export default {
   component: Drawer,
   tags: ['autodocs'],
   includeStories: ['Playground', 'Right', 'Top', 'Bottom', 'Themes'],
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        component:
+          'A controlled temporary drawer anchored to any viewport edge. Start with Playground (left), explore the other anchors, then compare Themes. Use Open drawer to preview changes. Side drawers use width; top and bottom drawers use height. The 19px title stays centered with the close control. Reuses Modal for Escape/backdrop dismissal, focus trapping, and scroll locking, and inherits theme tokens across its portal. Not a persistent or swipeable drawer.',
+      },
+    },
+  },
   args: {
     title: 'Navigation',
     anchor: 'left',
@@ -78,14 +87,6 @@ export default {
     onClose: fn(),
   },
   render: (args) => <Example {...args} />,
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A controlled temporary drawer anchored to any viewport edge. Start with Playground (left), explore the other anchors, then compare Themes. Use Open drawer to preview changes. Side drawers use width; top and bottom drawers use height. The 19px title stays centered with the close control. Reuses Modal for Escape/backdrop dismissal, focus trapping, and scroll locking, and inherits theme tokens across its portal. Not a persistent or swipeable drawer.',
-      },
-    },
-  },
   argTypes: {
     title: { control: 'text', table: { category: 'Content' } },
     description: { control: 'text', table: { category: 'Content' } },

@@ -7,10 +7,12 @@ import {
   type ComponentWidth,
   type ComponentShape,
   type ComponentTone,
+  type ComponentSize,
 } from '../../types/variants';
-import { buttonStyles, toneClasses, type ButtonSize } from './button.styles';
+import { toneClasses } from '../shared/toneClasses';
+import { buttonStyles } from './button.styles';
 
-export type { ButtonSize } from './button.styles';
+export type { ComponentSize as ButtonSize } from '../../types/variants';
 export type ButtonTone = ComponentTone;
 // Preserve existing Button type imports.
 export type {
@@ -24,7 +26,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label?: string;
   iconLeft?: ReactNode;
   iconRight?: ReactNode;
-  size?: ButtonSize;
+  size?: ComponentSize;
   width?: ComponentWidth;
   variant?: ComponentVariant;
   tone?: ComponentTone;

@@ -9,6 +9,7 @@ export default {
   component: Badge,
   tags: ['autodocs'],
   parameters: {
+    layout: 'padded',
     docs: {
       description: {
         component:
@@ -16,16 +17,50 @@ export default {
       },
     },
   },
-  args: { badgeContent: 4, tone: 'primary', variant: 'standard', overlap: 'circular' },
+  args: {
+    badgeContent: 4,
+    tone: 'primary',
+    variant: 'standard',
+    max: 99,
+    showZero: false,
+    invisible: false,
+    anchorOrigin: { vertical: 'top', horizontal: 'right' },
+    overlap: 'circular',
+  },
   argTypes: {
-    tone: { control: 'select', options: paletteTones },
-    variant: { control: 'select', options: ['standard', 'dot'] },
-    max: { control: 'number', table: { category: 'Behavior' } },
-    showZero: { control: 'boolean', table: { category: 'Behavior' } },
-    invisible: { control: 'boolean', table: { category: 'Behavior' } },
-    anchorOrigin: { control: 'object', table: { category: 'Layout' } },
+    badgeContent: {
+      control: 'text',
+      description: 'Visual badge content. Keep the meaningful status in the child control accessible name.',
+      table: { category: 'Content' },
+    },
+    tone: { control: 'select', options: paletteTones, table: { category: 'Appearance' } },
+    variant: {
+      control: 'select',
+      options: ['standard', 'dot'],
+      table: { category: 'Appearance' },
+    },
+    max: {
+      control: 'number',
+      description: 'Numeric values above this limit are displayed with a plus sign.',
+      table: { category: 'Behavior' },
+    },
+    showZero: {
+      control: 'boolean',
+      description: 'Displays a zero value in the standard variant.',
+      table: { category: 'Behavior' },
+    },
+    invisible: {
+      control: 'boolean',
+      description: 'Hides the badge while preserving the child.',
+      table: { category: 'State' },
+    },
+    anchorOrigin: {
+      control: 'object',
+      table: { category: 'Layout' },
+    },
     overlap: { control: 'select', options: ['rectangular', 'circular'], table: { category: 'Layout' } },
-    children: { control: false },
+    className: { control: 'text', table: { category: 'Layout' } },
+    children: { control: false, table: { disable: true } },
   },
   render: (args) => (
     <Badge {...args}>
@@ -45,8 +80,33 @@ export default {
   ),
 };
 
-export const Playground = {};
+export const Playground = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Adjust badge content, appearance, position, and visibility using the controls.',
+      },
+    },
+  },
+};
+
+export const Count = {
+  parameters: { controls: { exclude: ['badgeContent', 'variant', 'max', 'showZero'] } },
+  render: (args) => (
+    <div className="flex items-center gap-6">
+      {[0, 4, 99, 120].map((count) => (
+        <Badge {...args} key={count} badgeContent={count} showZero>
+          <IconButton aria-label={`Inbox, ${count} unread messages`}>
+            <EnvelopeIcon />
+          </IconButton>
+        </Badge>
+      ))}
+    </div>
+  ),
+};
+
 export const Tones = {
+  parameters: { controls: { exclude: ['tone'] } },
   render: (args) => (
     <div className="flex gap-6">
       {paletteTones.map((tone) => (
@@ -59,4 +119,15 @@ export const Tones = {
     </div>
   ),
 };
-export const Dot = { args: { variant: 'dot' } };
+
+export const Dot = {
+  args: { variant: 'dot' },
+  parameters: { controls: { exclude: ['variant', 'badgeContent', 'max', 'showZero'] } },
+  render: (args) => (
+    <Badge {...args}>
+      <IconButton aria-label="Inbox, unread messages">
+        <EnvelopeIcon />
+      </IconButton>
+    </Badge>
+  ),
+};

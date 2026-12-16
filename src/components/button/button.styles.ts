@@ -1,6 +1,4 @@
 ﻿import { cva } from 'class-variance-authority';
-import { mapPaletteTones } from '../../themes/paletteTones';
-import type { ComponentTone } from '../../types/variants';
 
 export type { ComponentVariant as ButtonVariant, ComponentSize as ButtonSize } from '../../types/variants';
 
@@ -21,12 +19,3 @@ export const buttonStyles = cva(
     defaultVariants: { size: 'md', shape: 'rectangle', width: 'default' },
   },
 );
-
-// Shared by Button and Accordion.
-export const toneClasses: Record<ComponentTone, { default: string; label: string; outline: string; text: string }> =
-  mapPaletteTones((s) => ({
-    default: `${s.default} ${s.defaultText} ${s.defaultState}`,
-    label: `${s.label} ${s.text} ${s.labelState}`,
-    outline: `border ${s.mainBorder} bg-transparent ${s.outlineText} ${s.subtleState}`,
-    text: `bg-transparent ${s.buttonText} ${s.subtleState}`,
-  }));

@@ -36,3 +36,4 @@ export * from './drawer';
 export * from './navbar';
 export * from './gallery';
 export * from './tooltip';
+export * from './stepper';

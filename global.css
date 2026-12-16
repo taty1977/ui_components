@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Mask browser autofill highlights with the theme surface while preserving inherited text color. */
+@layer base {
+  .field-input-autofill:-webkit-autofill,
+  .field-input-autofill:-webkit-autofill:hover,
+  .field-input-autofill:-webkit-autofill:focus,
+  .field-input-autofill:-webkit-autofill:active {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: 0 0 0 1000px var(--background-surface) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--background-surface) inset !important;
+    -webkit-text-fill-color: inherit !important;
+  }
+
+  .field-input-autofill:autofill {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: 0 0 0 1000px var(--background-surface) inset !important;
+    color: inherit !important;
+  }
+}
+
 /* Custom styles for Storybook Docs argstable component */
 @media (max-width: 640px) {
   .docblock-argstable.sb-unstyled {
@@ -38,8 +59,8 @@
     z-index: 21;
   }
 
-  button[aria-label="Reset controls"],
-  button[aria-label="Resetting controls..."] {
+  button[aria-label='Reset controls'],
+  button[aria-label='Resetting controls...'] {
     position: relative;
     z-index: 30;
     isolation: isolate;

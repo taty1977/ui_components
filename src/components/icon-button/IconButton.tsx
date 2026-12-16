@@ -8,7 +8,7 @@ import {
   type ComponentVariant,
   type ControlShape,
 } from '../../types/variants';
-import { toneClasses } from '../button/button.styles';
+import { toneClasses } from '../shared/toneClasses';
 
 export type IconButtonSize = ComponentSize;
 export type IconButtonShape = ControlShape;

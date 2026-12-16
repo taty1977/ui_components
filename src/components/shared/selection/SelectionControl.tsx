@@ -7,7 +7,7 @@ import {
   type ComponentTone,
   type ComponentVariant,
 } from '../../../types/variants';
-import { toneClasses } from '../../button/button.styles';
+import { toneClasses } from '../toneClasses';
 import { FieldMessage, resolveFieldMessage } from '../fields/FieldMessage';
 
 export const selectionControlSizeClasses: Record<ComponentSize, string> = {

@@ -212,6 +212,32 @@ describe('Table', () => {
     expect(screen.getByRole('table', { name: 'Data table' })).toBeInTheDocument();
   });
 
+  test('renders a million-row dataset using only the visible window and preserves global row indexes', () => {
+    const data = new Array<User>(1_000_000).fill({ id: 1, name: 'Row', status: 'Visible' });
+    const renderName = vi.fn((row: User, rowIndex: number) => `${row.name} / ${rowIndex}`);
+
+    render(
+      <Table
+        columns={[{ key: 'name', header: 'Name', render: renderName }]}
+        data={data}
+        virtualization={{ height: 120, rowHeight: 24, overscan: 2 }}
+      />,
+    );
+
+    const region = screen.getByRole('region');
+    const table = screen.getByRole('table');
+    expect(table).toHaveAttribute('aria-rowcount', '1000001');
+    expect(screen.getAllByRole('row')).toHaveLength(8);
+    expect(renderName).toHaveBeenCalledTimes(7);
+
+    fireEvent.scroll(region, { target: { scrollTop: 12_000_000 } });
+
+    const middleRow = screen.getByText('Row / 500000').closest('tr');
+    expect(middleRow).toHaveAttribute('aria-rowindex', '500002');
+    expect(screen.getAllByRole('row')).toHaveLength(10);
+    expect(renderName).toHaveBeenCalledTimes(16);
+  });
+
   test('renders an empty message when data is empty', () => {
     render(<Table columns={columns} data={[]} emptyMessage="Nothing here" />);
 

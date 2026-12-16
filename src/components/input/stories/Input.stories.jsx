@@ -45,6 +45,11 @@ const meta = {
       table: { category: 'Content' },
     },
     placeholder: { control: 'text', description: 'Placeholder text.', table: { category: 'Content' } },
+    helperText: {
+      control: 'text',
+      description: 'Hint shown below the input when no error is present.',
+      table: { category: 'Content' },
+    },
     value: {
       control: 'text',
       description: 'Controlled input value. Use with onChange.',
@@ -142,6 +147,14 @@ const renderInput = ({ showLeftIcon, showOutsideLeftIcon, showOutsideRightIcon, 
 );
 
 export const Playground = { render: renderInput };
+export const HelperText = {
+  render: (args) => (
+    <Frame>
+      <Input {...args} label="Email" type="email" helperText="We will only use this for account updates." />
+      <Input {...args} label="Password" type="password" helperText="Use at least 8 characters." />
+    </Frame>
+  ),
+};
 export const Variants = {
   render: (args) => (
     <Frame>

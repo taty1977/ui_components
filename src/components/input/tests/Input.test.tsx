@@ -41,7 +41,7 @@ describe('Input', () => {
 
     const input = screen.getByPlaceholderText('Email address');
     expect(input.parentElement).toHaveClass('border-palette-primary-graphic', 'rounded-md');
-    expect(input).toHaveClass('bg-transparent', 'font-sans');
+    expect(input).toHaveClass('bg-transparent', 'font-sans', 'field-input-autofill');
     expect(screen.getByTestId('left-icon')).toBeInTheDocument();
     expect(screen.getByTestId('right-icon')).toBeInTheDocument();
 
@@ -56,6 +56,12 @@ describe('Input', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAttribute('aria-describedby', 'email-error');
     expect(screen.getByText('Email is required')).toHaveAttribute('id', 'email-error');
+  });
+
+  test('keeps a floating outlined label above the autofill background', () => {
+    render(<Input label="Email" defaultValue="saved@example.com" />);
+
+    expect(screen.getByText('Email')).toHaveClass('z-30');
   });
 
   test('shows a required indicator without changing the accessible label', () => {

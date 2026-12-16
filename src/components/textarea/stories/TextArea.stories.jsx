@@ -102,6 +102,7 @@ const meta = {
       description: 'Optional custom CSS class name applied to the textarea field.',
       table: { category: 'Layout' },
     },
+    ref: { control: false, table: { disable: true } },
     cols: {
       control: 'number',
       description: 'Suggested visible text columns.',

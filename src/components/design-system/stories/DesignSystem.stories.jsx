@@ -7,7 +7,7 @@ import Paragraph from '../../paragraph/Paragraph';
 import { paletteTones } from '../../../themes/paletteTones';
 import { themeTokens } from '../../../themes/themeTokens';
 
-export default { title: 'Design System', parameters: { layout: 'padded' } };
+export default { title: 'Design System', tags: ['autodocs'], parameters: { layout: 'padded' } };
 export const Introduction = {
   args: { onClick: fn(), onChange: fn(), onFocus: fn(), onBlur: fn() },
   argTypes: {

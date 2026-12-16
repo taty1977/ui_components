@@ -98,7 +98,7 @@ export const fieldStyles = cva(
   },
 );
 export const fieldInputClasses =
-  'w-full min-w-0 flex-1 border-0 bg-transparent py-2 font-sans text-inherit leading-5 outline-none placeholder:text-text-secondary disabled:cursor-not-allowed disabled:text-text-disabled';
+  'field-input-autofill w-full min-w-0 flex-1 border-0 bg-transparent py-2 font-sans text-inherit leading-5 outline-none placeholder:text-text-secondary disabled:cursor-not-allowed disabled:text-text-disabled';
 export const fieldCenterAlignmentClasses: Record<InputAppearance, string> = {
   outlined: '',
   filled: 'relative top-[0.5px] group-focus-within:top-px',
