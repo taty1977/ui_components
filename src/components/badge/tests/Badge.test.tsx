@@ -11,8 +11,9 @@ describe('Badge', () => {
     );
 
     expect(screen.getByRole('button', { name: 'Inbox, 4 unread messages' })).toBeInTheDocument();
-    expect(screen.getByText('4')).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByText('4')).toHaveClass('ring-1', 'ring-background-surface');
+    const badge = screen.getByText('4').parentElement;
+    expect(badge).toHaveAttribute('aria-hidden', 'true');
+    expect(badge).toHaveClass('ring-1', 'ring-background-surface');
   });
 
   test('uses a subtle inward offset for circular overlap', () => {
@@ -22,7 +23,9 @@ describe('Badge', () => {
       </Badge>,
     );
 
-    expect(screen.getByText('4')).toHaveStyle({ top: '10%', right: '10%' });
+    const number = screen.getByText('4');
+    expect(number).toHaveClass('translate-y-px');
+    expect(number.parentElement).toHaveStyle({ top: '20%', right: '20%' });
   });
 
   test('hides zero by default, displays zero on request, and caps counts', () => {
@@ -37,7 +40,7 @@ describe('Badge', () => {
         <button aria-label="Inbox">Inbox</button>
       </Badge>,
     );
-    expect(screen.getByText('0')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('0').parentElement).toHaveAttribute('aria-hidden', 'true');
     rerender(
       <Badge badgeContent={100} max={99}>
         <button aria-label="Inbox">Inbox</button>

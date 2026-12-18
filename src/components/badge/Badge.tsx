@@ -31,7 +31,7 @@ export default function Badge({
 }: BadgeProps) {
   const hidden = invisible || (variant === 'standard' && (badgeContent == null || (badgeContent === 0 && !showZero)));
   const content = typeof badgeContent === 'number' && badgeContent > max ? `${max}+` : badgeContent;
-  const position = overlap === 'circular' ? '10%' : '0%';
+  const position = overlap === 'circular' ? '20%' : '0%';
   const styles = paletteToneStyles[tone];
 
   return (
@@ -41,7 +41,7 @@ export default function Badge({
         <span
           aria-hidden="true"
           className={cn(
-            'absolute z-10 inline-flex items-center justify-center rounded-full font-sans text-12 font-semibold ring-1 ring-background-surface',
+            'absolute z-10 inline-flex items-center justify-center rounded-full font-sans text-12 font-semibold leading-none ring-1 ring-background-surface',
             styles.default,
             styles.defaultText,
             variant === 'dot' ? 'size-2' : 'min-h-5 min-w-5 px-1',
@@ -52,7 +52,7 @@ export default function Badge({
             transform: `translate(${anchorOrigin.horizontal === 'right' ? '50%' : '-50%'}, ${anchorOrigin.vertical === 'top' ? '-50%' : '50%'})`,
           }}
         >
-          {variant === 'standard' ? content : null}
+          {variant === 'standard' ? <span className="inline-block translate-y-px">{content}</span> : null}
         </span>
       )}
     </span>
