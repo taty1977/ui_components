@@ -18,6 +18,15 @@ describe('Stepper', () => {
     expect(screen.getByRole('button', { name: 'Step 2: Verify' })).toHaveAttribute('aria-current', 'step');
   });
 
+  test('uses contrasting foregrounds for filled and inactive step numbers', () => {
+    render(<StepperView steps={steps} activeIndex={1} onSelect={vi.fn()} tone="warning" />);
+    const completedCircle = within(screen.getAllByRole('listitem')[0]).getAllByRole('button')[0];
+    const upcomingCircle = within(screen.getAllByRole('listitem')[2]).getAllByRole('button')[0];
+
+    expect(completedCircle).toHaveClass('text-palette-warning-contrast');
+    expect(upcomingCircle).toHaveClass('text-text-primary');
+  });
+
   test('supports uncontrolled selection and controlled state', () => {
     const onStepPress = vi.fn();
     const { rerender } = render(<Stepper steps={steps} defaultStep={0} onStepPress={onStepPress} />);

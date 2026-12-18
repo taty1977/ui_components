@@ -58,8 +58,9 @@ describe('Badge', () => {
         <span>Account</span>
       </Badge>,
     );
+    const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
     expect(container.querySelector('[aria-hidden="true"]')).toHaveClass(
-      `bg-palette-${tone}-main`,
+      `bg-palette-${tone}-${solidTone ? 'solid' : 'main'}`,
       'size-2',
       'ring-1',
       'ring-background-surface',

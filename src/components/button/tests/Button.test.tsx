@@ -77,23 +77,40 @@ describe('Button Component', () => {
     test.each(['default', 'label', 'outline', 'text'] as const)('%s appearance and interaction states', (variant) => {
       render(<Button variant={variant} tone={tone} label="Continue" />);
       const button = screen.getByRole('button', { name: 'Continue' });
+      const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
       expect(button).toHaveClass(
         variant === 'default'
-          ? `text-palette-${tone}-contrast`
+          ? solidTone
+            ? `text-palette-${tone}-solid-contrast`
+            : `text-palette-${tone}-contrast`
           : variant === 'outline'
             ? `text-palette-${tone}-outline-text`
             : variant === 'text'
               ? `text-palette-${tone}-button-text`
               : `text-palette-${tone}-text`,
       );
-      if (variant === 'default') expect(button).toHaveClass(`bg-palette-${tone}-main`);
+      if (variant === 'default') {
+        expect(button).toHaveClass(`bg-palette-${tone}-${solidTone ? 'solid' : 'main'}`);
+      }
       if (variant === 'label') expect(button).toHaveClass(`bg-palette-${tone}-opacity-light`);
       if (variant === 'outline')
-        expect(button).toHaveClass('border', 'bg-transparent', `border-palette-${tone}-main`);
+        expect(button).toHaveClass('border', 'bg-transparent', `border-palette-${tone}-graphic`);
       if (variant === 'text') expect(button).toHaveClass('bg-transparent');
-      const stateColor = variant === 'default' ? 'dark' : variant === 'label' ? 'opacity-main' : 'opacity-lighter';
+      const stateColor =
+        variant === 'default'
+          ? solidTone
+            ? 'solid-dark'
+            : 'dark'
+          : variant === 'label'
+            ? 'opacity-main'
+            : 'opacity-lighter';
       for (const state of ['hover', 'active', 'focus']) {
         expect(button).toHaveClass(`enabled:${state}:bg-palette-${tone}-${stateColor}`);
+        if (variant === 'default') {
+          expect(button).toHaveClass(
+            `enabled:${state}:text-palette-${tone}-${solidTone ? 'solid-dark-contrast' : 'dark-contrast'}`,
+          );
+        }
       }
     });
   });

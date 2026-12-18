@@ -47,8 +47,8 @@ export default function Navbar({
         aria-current={activeHref === link.href ? 'page' : undefined}
         onClick={() => setOpen(false)}
         className={cn(
-          'rounded-sm leading-[inherit] transition-colors hover:text-palette-primary-main focus-visible:outline-offset-4',
-          activeHref === link.href ? 'text-palette-primary-main' : 'text-text-primary',
+          'rounded-sm leading-[inherit] transition-colors hover:text-palette-primary-text focus-visible:outline-offset-4',
+          activeHref === link.href ? 'text-palette-primary-text' : 'text-text-primary',
         )}
       >
         {link.label}
@@ -106,7 +106,7 @@ export default function Navbar({
               onClick={() => setOpen(false)}
               className={cn(
                 'flex min-h-11 items-center rounded-md px-3 py-2.5 leading-[inherit] transition-colors hover:bg-action-hover',
-                activeHref === link.href ? 'text-palette-primary-main' : 'text-text-primary',
+                activeHref === link.href ? 'text-palette-primary-text' : 'text-text-primary',
               )}
             >
               {link.label}

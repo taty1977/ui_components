@@ -164,9 +164,10 @@ export const ColorTreatment = {
   play: ({ canvasElement }) => {
     const canvas = within(canvasElement);
     for (const tone of tones) {
+      const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
       expect(canvas.getByRole('button', { name: `${tone} filled` })).toHaveClass(
-        `bg-palette-${tone}-main`,
-        `text-palette-${tone}-contrast`,
+        `bg-palette-${tone}-${solidTone ? 'solid' : 'main'}`,
+        `text-palette-${tone}-${solidTone ? 'solid-contrast' : 'contrast'}`,
       );
     }
   },

@@ -185,6 +185,14 @@ const figmaTokens = {
           "$value": "{Primitives.Dark.Color.Error.error-500}",
           "$description": "Used for alert component"
         },
+        "error-solid": {
+          "$value": "#d33f43",
+          "$description": "Error fill with accessible white text"
+        },
+        "error-solid-dark": {
+          "$value": "#ba373b",
+          "$description": "Dark error fill with accessible white text"
+        },
         "error-light": {
           "$value": "{Primitives.Dark.Color.Error.error-400}",
           "$description": "Alternative light shade"
@@ -212,6 +220,14 @@ const figmaTokens = {
           "$value": "{Primitives.Dark.Color.Secondary.secondary-500}",
           "$description": "Secondary color used by most components"
         },
+        "secondary-solid": {
+          "$value": "#717480",
+          "$description": "Secondary fill with accessible white text"
+        },
+        "secondary-solid-dark": {
+          "$value": "#636671",
+          "$description": "Dark secondary fill with accessible white text"
+        },
         "secondary-light": {
           "$value": "{Primitives.Dark.Color.Secondary.secondary-400}",
           "$description": "Alternative light shade"
@@ -238,6 +254,14 @@ const figmaTokens = {
         "primary-main": {
           "$value": "{Primitives.Dark.Color.Primary.primary-500}",
           "$description": "Main color used by most components"
+        },
+        "primary-solid": {
+          "$value": "#6e62e5",
+          "$description": "Primary fill with accessible white text"
+        },
+        "primary-solid-dark": {
+          "$value": "#6156ca",
+          "$description": "Dark primary fill with accessible white text"
         },
         "primary-light": {
           "$value": "{Primitives.Dark.Color.Primary.primary-400}",
@@ -631,6 +655,14 @@ const figmaTokens = {
           "$value": "{Primitives.Light.Color.Error.error-500}",
           "$description": "Used for alert component"
         },
+        "error-solid": {
+          "$value": "#d33f43",
+          "$description": "Error fill with accessible white text"
+        },
+        "error-solid-dark": {
+          "$value": "#ba373b",
+          "$description": "Dark error fill with accessible white text"
+        },
         "error-light": {
           "$value": "{Primitives.Light.Color.Error.error-400}",
           "$description": "Alternative light shade"
@@ -658,6 +690,14 @@ const figmaTokens = {
           "$value": "{Primitives.Light.Color.Secondary.secondary-500}",
           "$description": "Secondary color used by most components"
         },
+        "secondary-solid": {
+          "$value": "#717480",
+          "$description": "Secondary fill with accessible white text"
+        },
+        "secondary-solid-dark": {
+          "$value": "#636671",
+          "$description": "Dark secondary fill with accessible white text"
+        },
         "secondary-light": {
           "$value": "{Primitives.Light.Color.Secondary.secondary-400}",
           "$description": "Alternative light shade"
@@ -684,6 +724,14 @@ const figmaTokens = {
         "primary-main": {
           "$value": "{Primitives.Light.Color.Primary.primary-500}",
           "$description": "Main color used by most components"
+        },
+        "primary-solid": {
+          "$value": "#6e62e5",
+          "$description": "Primary fill with accessible white text"
+        },
+        "primary-solid-dark": {
+          "$value": "#6156ca",
+          "$description": "Dark primary fill with accessible white text"
         },
         "primary-light": {
           "$value": "{Primitives.Light.Color.Primary.primary-400}",
@@ -1077,6 +1125,14 @@ const figmaTokens = {
           "$value": "{Primitives.Pulse-Dark.Color.Error.error-500}",
           "$description": "Used for alert component"
         },
+        "error-solid": {
+          "$value": "#d33f43",
+          "$description": "Error fill with accessible white text"
+        },
+        "error-solid-dark": {
+          "$value": "#ba373b",
+          "$description": "Dark error fill with accessible white text"
+        },
         "error-light": {
           "$value": "{Primitives.Pulse-Dark.Color.Error.error-400}",
           "$description": "Alternative light shade"
@@ -1104,6 +1160,14 @@ const figmaTokens = {
           "$value": "{Primitives.Pulse-Dark.Color.Secondary.secondary-500}",
           "$description": "Secondary color used by most components"
         },
+        "secondary-solid": {
+          "$value": "#404756",
+          "$description": "Secondary fill with accessible white text"
+        },
+        "secondary-solid-dark": {
+          "$value": "#383e4c",
+          "$description": "Dark secondary fill with accessible white text"
+        },
         "secondary-light": {
           "$value": "{Primitives.Pulse-Dark.Color.Secondary.secondary-400}",
           "$description": "Alternative light shade"
@@ -1130,6 +1194,14 @@ const figmaTokens = {
         "primary-main": {
           "$value": "{Primitives.Pulse-Dark.Color.Primary.primary-500}",
           "$description": "Main color used by most components"
+        },
+        "primary-solid": {
+          "$value": "#397e8d",
+          "$description": "Primary fill with accessible white text"
+        },
+        "primary-solid-dark": {
+          "$value": "#326f7c",
+          "$description": "Dark primary fill with accessible white text"
         },
         "primary-light": {
           "$value": "{Primitives.Pulse-Dark.Color.Primary.primary-400}",
@@ -1523,6 +1595,14 @@ const figmaTokens = {
           "$value": "{Primitives.Pulse.Color.Error.error-500}",
           "$description": "Used for alert component"
         },
+        "error-solid": {
+          "$value": "#d33f43",
+          "$description": "Error fill with accessible white text"
+        },
+        "error-solid-dark": {
+          "$value": "#ba373b",
+          "$description": "Dark error fill with accessible white text"
+        },
         "error-light": {
           "$value": "{Primitives.Pulse.Color.Error.error-400}",
           "$description": "Alternative light shade"
@@ -1550,6 +1630,14 @@ const figmaTokens = {
           "$value": "{Primitives.Pulse.Color.Secondary.secondary-500}",
           "$description": "Secondary color used by most components"
         },
+        "secondary-solid": {
+          "$value": "#404756",
+          "$description": "Secondary fill with accessible white text"
+        },
+        "secondary-solid-dark": {
+          "$value": "#383e4c",
+          "$description": "Dark secondary fill with accessible white text"
+        },
         "secondary-light": {
           "$value": "{Primitives.Pulse.Color.Secondary.secondary-400}",
           "$description": "Alternative light shade"
@@ -1576,6 +1664,14 @@ const figmaTokens = {
         "primary-main": {
           "$value": "{Primitives.Pulse.Color.Primary.primary-500}",
           "$description": "Main color used by most components"
+        },
+        "primary-solid": {
+          "$value": "#087ea4",
+          "$description": "Primary fill with accessible white text"
+        },
+        "primary-solid-dark": {
+          "$value": "#076f90",
+          "$description": "Dark primary fill with accessible white text"
         },
         "primary-light": {
           "$value": "{Primitives.Pulse.Color.Primary.primary-400}",
@@ -1969,6 +2065,14 @@ const figmaTokens = {
           "$value": "{Primitives.Teal-Dark.Color.Error.error-400}",
           "$description": "Used for alert component"
         },
+        "error-solid": {
+          "$value": "#bb5555",
+          "$description": "Error fill with accessible white text"
+        },
+        "error-solid-dark": {
+          "$value": "#a54b4b",
+          "$description": "Dark error fill with accessible white text"
+        },
         "error-light": {
           "$value": "{Primitives.Teal-Dark.Color.Error.error-300}",
           "$description": "Alternative light shade"
@@ -1996,6 +2100,14 @@ const figmaTokens = {
           "$value": "{Primitives.Teal-Dark.Color.Secondary.secondary-400}",
           "$description": "Secondary color used by most components"
         },
+        "secondary-solid": {
+          "$value": "#6b7685",
+          "$description": "Secondary fill with accessible white text"
+        },
+        "secondary-solid-dark": {
+          "$value": "#5e6875",
+          "$description": "Dark secondary fill with accessible white text"
+        },
         "secondary-light": {
           "$value": "{Primitives.Teal-Dark.Color.Secondary.secondary-300}",
           "$description": "Alternative light shade"
@@ -2022,6 +2134,14 @@ const figmaTokens = {
         "primary-main": {
           "$value": "{Primitives.Teal-Dark.Color.Primary.primary-400}",
           "$description": "Main color used by most components"
+        },
+        "primary-solid": {
+          "$value": "#1c8376",
+          "$description": "Primary fill with accessible white text"
+        },
+        "primary-solid-dark": {
+          "$value": "#197368",
+          "$description": "Dark primary fill with accessible white text"
         },
         "primary-light": {
           "$value": "{Primitives.Teal-Dark.Color.Primary.primary-300}",
@@ -2415,6 +2535,14 @@ const figmaTokens = {
           "$value": "{Primitives.Teal.Color.Error.error-500}",
           "$description": "Used for alert component"
         },
+        "error-solid": {
+          "$value": "#d53d3d",
+          "$description": "Error fill with accessible white text"
+        },
+        "error-solid-dark": {
+          "$value": "#bb3636",
+          "$description": "Dark error fill with accessible white text"
+        },
         "error-light": {
           "$value": "{Primitives.Teal.Color.Error.error-400}",
           "$description": "Alternative light shade"
@@ -2442,6 +2570,14 @@ const figmaTokens = {
           "$value": "{Primitives.Teal.Color.Secondary.secondary-500}",
           "$description": "Secondary color used by most components"
         },
+        "secondary-solid": {
+          "$value": "#64748b",
+          "$description": "Secondary fill with accessible white text"
+        },
+        "secondary-solid-dark": {
+          "$value": "#58667a",
+          "$description": "Dark secondary fill with accessible white text"
+        },
         "secondary-light": {
           "$value": "{Primitives.Teal.Color.Secondary.secondary-400}",
           "$description": "Alternative light shade"
@@ -2468,6 +2604,14 @@ const figmaTokens = {
         "primary-main": {
           "$value": "{Primitives.Teal.Color.Primary.primary-500}",
           "$description": "Main color used by most components"
+        },
+        "primary-solid": {
+          "$value": "#0e8376",
+          "$description": "Primary fill with accessible white text"
+        },
+        "primary-solid-dark": {
+          "$value": "#0c7368",
+          "$description": "Dark primary fill with accessible white text"
         },
         "primary-light": {
           "$value": "{Primitives.Teal.Color.Primary.primary-400}",

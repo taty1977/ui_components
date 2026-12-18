@@ -5,11 +5,12 @@ import { paletteTones } from '../../../themes/paletteTones';
 describe('Chip', () => {
   test.each(paletteTones)('renders %s with Button appearances', (tone) => {
     const { container, rerender } = render(<Chip label="React" tone={tone} />);
-    expect(container.firstChild).toHaveClass(`bg-palette-${tone}-main`);
+    const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
+    expect(container.firstChild).toHaveClass(`bg-palette-${tone}-${solidTone ? 'solid' : 'main'}`);
     rerender(<Chip label="React" tone={tone} variant="label" />);
     expect(container.firstChild).toHaveClass(`bg-palette-${tone}-opacity-light`);
     rerender(<Chip label="React" tone={tone} variant="outline" />);
-    expect(container.firstChild).toHaveClass(`border-palette-${tone}-main`);
+    expect(container.firstChild).toHaveClass(`border-palette-${tone}-graphic`);
     rerender(<Chip label="React" tone={tone} variant="text" />);
     expect(container.firstChild).toHaveClass(`text-palette-${tone}-button-text`);
   });

@@ -27,8 +27,10 @@ jobs:
       - run: npm run check-tokens
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run test:contrast
       # Storybook tests run in headless Chromium.
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run build-storybook
       - run: npm run check-package
+      - run: npm run check-contrast

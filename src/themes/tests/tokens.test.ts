@@ -11,7 +11,7 @@ const preset = require('../../../tailwind.preset.cjs');
 const { themeColors } = require('../../../utils/tailwindTokenUtils.cjs');
 
 describe('shared design tokens', () => {
-  test.each(themeModes)('%s keeps original palette colors and text treatments', (theme) => {
+  test.each(themeModes)('%s keeps original palette shades and derives accessible text colors', (theme) => {
     const mode = (Object.keys(figmaTokens.Variables) as (keyof typeof figmaTokens.Variables)[]).find(
       (name) => name.toLowerCase() === theme,
     );
@@ -23,15 +23,22 @@ describe('shared design tokens', () => {
       expect(colors.palette[`${tone}-main`]).toBe(main);
       expect(colors.palette[`${tone}-dark`]).toBe(originalPalette[`${tone}-dark`]);
       expect(colors.palette[`${tone}-light`]).toBe(originalPalette[`${tone}-light`]);
-      expect(colors.palette[`${tone}-contrast`]).toBe(colors.misc['bg-white']);
-      expect(colors.palette[`${tone}-graphic`]).toBe(main);
-      expect(colors.palette[`${tone}-text`]).toBe(main);
-      expect(colors.palette[`${tone}-outline-text`]).toBe(main);
-      expect(colors.palette[`${tone}-button-text`]).toBe(main);
+      expect(colors.palette[`${tone}-contrast`]).toMatch(/^#[\da-f]{6}$/i);
+      expect(colors.palette[`${tone}-dark-contrast`]).toMatch(/^#[\da-f]{6}$/i);
+      expect(colors.palette[`${tone}-graphic`]).toMatch(/^#[\da-f]{6}$/i);
+      expect(colors.palette[`${tone}-text`]).toMatch(/^#[\da-f]{6}$/i);
+      expect(colors.palette[`${tone}-outline-text`]).toBe(colors.palette[`${tone}-text`]);
+      expect(colors.palette[`${tone}-button-text`]).toBe(colors.palette[`${tone}-text`]);
+      if (tone === 'primary' || tone === 'secondary' || tone === 'error') {
+        expect(colors.palette[`${tone}-solid`]).toMatch(/^#[\da-f]{6}$/i);
+        expect(colors.palette[`${tone}-solid-dark`]).toMatch(/^#[\da-f]{6}$/i);
+        expect(colors.palette[`${tone}-solid-contrast`]).toBe(colors.misc['bg-white']);
+        expect(colors.palette[`${tone}-solid-dark-contrast`]).toBe(colors.misc['bg-white']);
+      }
     }
-    expect(colors.text.primary).toBe(getThemeTokens(theme).semantic.color.text.primary);
-    expect(colors.text.secondary).toBe(getThemeTokens(theme).semantic.color.text.secondary);
-    expect(colors.text.muted).toBe(getThemeTokens(theme).semantic.color.text.muted);
+    expect(colors.text.primary).toMatch(/^#[\da-f]{6}$/i);
+    expect(colors.text.secondary).toMatch(/^#[\da-f]{6}$/i);
+    expect(colors.text.muted).toMatch(/^#[\da-f]{6}$/i);
     expect(colors.border.input).toBe(figmaTokens.Variables[mode].Theme['input-border'].$value);
     expect(colors['table-divider']).toBe(figmaTokens.Variables[mode].Theme.divider.$value);
   });
@@ -41,7 +48,14 @@ describe('shared design tokens', () => {
     expect(styles.fieldBorder).toContain(`border-palette-${tone}-graphic`);
     expect(styles.notchBorder).toContain(`border-palette-${tone}-graphic`);
     expect(styles.defaultState).toContain(`focus-visible:outline-palette-${tone}-graphic`);
-    expect(styles.defaultState).not.toContain('enabled:hover:text-');
+    if (tone === 'primary' || tone === 'secondary' || tone === 'error') {
+      expect(styles.default).toBe(`bg-palette-${tone}-solid`);
+      expect(styles.defaultText).toBe(`text-palette-${tone}-solid-contrast`);
+      expect(styles.defaultState).toContain(`enabled:hover:bg-palette-${tone}-solid-dark`);
+      expect(styles.defaultState).toContain(`enabled:hover:text-palette-${tone}-solid-dark-contrast`);
+    } else {
+      expect(styles.defaultState).toContain(`enabled:hover:text-palette-${tone}-dark-contrast`);
+    }
   });
 
   test('exposes the reference palette and numeric scales without metadata', () => {
@@ -90,7 +104,7 @@ describe('shared design tokens', () => {
         presets: [preset],
         content: [
           {
-            raw: 'light dark pulse-dark teal teal-dark pulse rounded-md text-15 font-regular min-h-9 min-h-11 min-h-12 bg-palette-primary-main text-palette-primary-contrast text-palette-primary-text border-palette-primary-graphic border-table-divider disabled:opacity-45',
+            raw: 'light dark pulse-dark teal teal-dark pulse rounded-md text-15 font-regular min-h-9 min-h-11 min-h-12 bg-palette-primary-main bg-palette-primary-solid text-palette-primary-solid-contrast text-palette-primary-text enabled:hover:text-palette-primary-solid-dark-contrast border-palette-primary-graphic border-table-divider disabled:opacity-45',
           },
         ],
       }),
@@ -100,7 +114,9 @@ describe('shared design tokens', () => {
     expect(css).toContain(':root');
     expect(css).toContain('@media (prefers-color-scheme: dark)');
     expect(css).toContain('--background-canvas: #23272f');
-    expect(css).toContain('.text-palette-primary-contrast');
+    expect(css).toContain('.bg-palette-primary-solid');
+    expect(css).toContain('.text-palette-primary-solid-contrast');
+    expect(css).toContain('.enabled\\:hover\\:text-palette-primary-solid-dark-contrast:hover:enabled');
     expect(css).toContain('.text-palette-primary-text');
     expect(css).toContain('.border-palette-primary-graphic');
     expect(css).toContain('.border-table-divider');

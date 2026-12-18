@@ -13,7 +13,9 @@ describe('Heading', () => {
       </>,
     );
     expect(screen.getByRole('heading', { name: 'Status' })).toHaveClass(`text-palette-${tone}-text`);
-    expect(screen.getByRole('button', { name: 'Action' })).toHaveClass(`bg-palette-${tone}-main`);
+    expect(screen.getByRole('button', { name: 'Action' })).toHaveClass(
+      `bg-palette-${tone}-${tone === 'error' ? 'solid' : 'main'}`,
+    );
   });
   test('uses h4 for both the omitted and explicit default variant', () => {
     const { rerender } = render(<Heading>Title</Heading>);

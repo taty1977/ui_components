@@ -107,6 +107,7 @@ export default function Table<T>({
   const [virtualScrollTop, setVirtualScrollTop] = useState(0);
   const tableName = props['aria-label'] ?? 'Data table';
   const accent = resolveVariantTone(variant, tone);
+  const usesSolidFill = accent === 'primary' || accent === 'secondary' || accent === 'error';
   const hasHeader = columns.some((column) => column.header != null && column.header !== '');
   const appearance = hasHeader ? componentVariantAppearances[variant] : 'label';
   const headerClasses = buttonToneClasses[accent][appearance];
@@ -117,7 +118,7 @@ export default function Table<T>({
   const isStickyColumn = (index: number) => isStickyFirstColumn(index) || isStickyLastColumn(index);
   const headerOverlays = {
     label: toneVar(accent, 'surface'),
-    default: toneVar(accent),
+    default: toneVar(accent, usesSolidFill ? 'solid' : 'main'),
     outline: 'var(--background-surface)',
     text: 'var(--background-surface)',
   };
@@ -224,7 +225,10 @@ export default function Table<T>({
                       scope="col"
                       style={{
                         ...stickySurface(index, true),
-                        borderColor: appearance === 'default' ? toneVar(accent, 'contrast') : undefined,
+                        borderColor:
+                          appearance === 'default'
+                            ? toneVar(accent, usesSolidFill ? 'solid-contrast' : 'contrast')
+                            : undefined,
                       }}
                       className={cn(
                         cellClasses(column, index),

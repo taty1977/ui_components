@@ -7,7 +7,7 @@ describe('Divider', () => {
     expect(screen.getByRole('separator').tagName).toBe('HR');
     rerender(<Divider orientation="vertical" flexItem tone="error" />);
     expect(screen.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
-    expect(screen.getByRole('separator')).toHaveClass('self-stretch', 'border-palette-error-main');
+    expect(screen.getByRole('separator')).toHaveClass('self-stretch', 'border-palette-error-graphic');
   });
 
   test('renders labeled and list dividers without invalid markup', () => {

@@ -27,7 +27,7 @@ export interface StepperViewProps extends StepperProps {
 }
 
 const INACTIVE_BG = 'bg-action-disabled';
-const CIRCLE_TEXT_CLASS = 'text-13 font-semibold text-misc-bg-white';
+const CIRCLE_TEXT_CLASS = 'text-13 font-semibold';
 
 function validateStepIndex(name: 'activeStep' | 'defaultStep', index: number, stepCount: number) {
   if (!Number.isSafeInteger(index) || index < 0 || index >= stepCount) {
@@ -60,7 +60,8 @@ export function StepperView({
         const isActive = index === activeIndex;
         const isLast = index === steps.length - 1;
         const circleBg = isCompleted || isActive ? styles.default : INACTIVE_BG;
-        const lineClass = isCompleted ? styles.default : INACTIVE_BG;
+        const circleText = isCompleted || isActive ? styles.defaultText : 'text-text-primary';
+        const lineClass = isCompleted ? styles.graphicBackground : INACTIVE_BG;
         const titleClass = isActive ? styles.text : isCompleted ? 'text-text-primary' : 'text-text-secondary';
         const label = (getStepLabel ?? defaultStepLabel)(step, index);
         const circleContent = isCompleted
@@ -78,7 +79,7 @@ export function StepperView({
                 className={cn(
                   'relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full outline-none',
                   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
-                  styles.outlineText,
+                  circleText,
                   circleBg,
                 )}
               >

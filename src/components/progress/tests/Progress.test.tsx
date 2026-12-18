@@ -7,8 +7,11 @@ describe('progress indicators', () => {
     const progress = screen.getByRole('progressbar', { name: 'Uploading' });
     expect(progress).toHaveAttribute('aria-valuenow', '25');
     expect(progress.firstChild).toHaveStyle({ width: '25%' });
+    expect(progress.firstChild).toHaveClass('bg-palette-success-graphic');
     rerender(<CircularProgress aria-label="Loading" />);
-    expect(screen.getByRole('progressbar', { name: 'Loading' })).not.toHaveAttribute('aria-valuenow');
+    const circular = screen.getByRole('progressbar', { name: 'Loading' });
+    expect(circular).not.toHaveAttribute('aria-valuenow');
+    expect(circular).toHaveClass('text-palette-primary-graphic');
   });
 
   test('reject invalid progress values', () => {

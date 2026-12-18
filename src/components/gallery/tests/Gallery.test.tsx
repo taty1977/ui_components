@@ -139,25 +139,33 @@ describe('Gallery', () => {
       screen.getByRole('link', { name: 'Visit Brand Identity' }),
       screen.getByRole('button', { name: 'Preview Brand Identity' }),
     ]) {
-      expect(action).toHaveClass('bg-palette-primary-main', 'text-palette-primary-contrast');
+      expect(action).toHaveClass(
+        'bg-palette-primary-solid',
+        'text-palette-primary-solid-contrast',
+      );
     }
-    expect(screen.getByRole('link', { name: 'Visit Brand Identity' })).toHaveClass('hover:bg-palette-primary-dark');
+    expect(screen.getByRole('link', { name: 'Visit Brand Identity' })).toHaveClass(
+      'hover:bg-palette-primary-solid-dark',
+      'hover:text-palette-primary-solid-dark-contrast',
+    );
     expect(screen.getByRole('button', { name: 'Preview Brand Identity' })).toHaveClass(
-      'enabled:hover:bg-palette-primary-dark',
+      'enabled:hover:bg-palette-primary-solid-dark',
     );
   });
   test('uses primary button text for selected filters and shared tinted styles for unselected filters', () => {
     render(<Gallery items={items} filterStyle="pill" />);
     expect(screen.getByRole('button', { name: 'All', pressed: true })).toHaveClass(
-      'bg-palette-primary-main',
-      'text-palette-primary-contrast',
+      'bg-palette-primary-solid',
+      'text-palette-primary-solid-contrast',
     );
     expect(screen.getByRole('button', { name: 'Brand', pressed: false })).toHaveClass(
       'bg-palette-primary-opacity-light',
       'text-palette-primary-text',
     );
     fireEvent.click(screen.getByRole('button', { name: 'Brand' }));
-    expect(screen.getByRole('button', { name: 'Brand', pressed: true })).toHaveClass('text-palette-primary-contrast');
+    expect(screen.getByRole('button', { name: 'Brand', pressed: true })).toHaveClass(
+      'text-palette-primary-solid-contrast',
+    );
   });
   test('renders projects and filters by category', () => {
     render(<Gallery items={items} />);

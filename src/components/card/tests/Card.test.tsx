@@ -17,7 +17,11 @@ describe('Card', () => {
     expect(container.firstChild).toHaveClass(`bg-palette-${tone}-opacity-light`, `text-palette-${tone}-text`);
 
     rerender(<Card variant="outline" tone={tone}>Content</Card>);
-    expect(container.firstChild).toHaveClass('border', 'bg-background-surface', `border-palette-${tone}-main`);
+    expect(container.firstChild).toHaveClass(
+      'border',
+      'bg-background-surface',
+      `border-palette-${tone}-graphic`,
+    );
     expect(container.firstChild).not.toHaveClass('bg-transparent');
 
     rerender(<Card variant="text" tone={tone}>Content</Card>);
@@ -30,7 +34,10 @@ describe('Card', () => {
 
   test.each(['primary', 'secondary'] as const)('preserves the solid %s variant and tone override', (variant) => {
     const { container } = render(<Card variant={variant} tone="error">Content</Card>);
-    expect(container.firstChild).toHaveClass(`bg-palette-${variant}-main`, `text-palette-${variant}-contrast`);
+    expect(container.firstChild).toHaveClass(
+      `bg-palette-${variant}-solid`,
+      `text-palette-${variant}-solid-contrast`,
+    );
     expect(container.firstChild).toHaveAttribute('data-tone', variant);
   });
 

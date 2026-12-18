@@ -1,6 +1,11 @@
+const toneNames = ['primary', 'secondary', 'error', 'warning', 'info', 'success'];
+const solidToneNames = new Set(['primary', 'secondary', 'error']);
+const tintShadeNames = ['opacity-light', 'opacity-main', 'opacity-lighter'];
+const textContrastMinimum = 4.6; // Small rounding headroom above WCAG AA's 4.5:1.
+const graphicContrastMinimum = 3.1; // Small rounding headroom above WCAG's 3:1.
+
 const themeKey = (mode) => mode.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-// Extracts the $value from each token in a group, ignoring metadata like $type.
 const tokenValues = (tokens) =>
   Object.fromEntries(
     Object.entries(tokens)
@@ -8,7 +13,6 @@ const tokenValues = (tokens) =>
       .map(([name, token]) => [name, token.$value]),
   );
 
-// Follow nested Figma references such as "{A.B.C}".
 const resolveTokenReference = (figmaTokens, value) => {
   const reference = value.match(/^\{(.+)\}$/);
   if (!reference) return value;
@@ -27,11 +31,9 @@ const resolveTokenReference = (figmaTokens, value) => {
   return resolveTokenReference(figmaTokens, target.$value);
 };
 
-// Converts a map of token names and values to CSS variable references with a given prefix.
 const toVars = (map, prefix) =>
   Object.fromEntries(Object.entries(map).map(([name, value]) => [`--${prefix}-${name}`, value]));
 
-// Include token names found in any theme.
 const unionVarRefs = (figmaTokens, pick, prefix) => {
   const names = [
     ...new Set(Object.values(figmaTokens.Primitives).flatMap((primitives) => Object.keys(pick(primitives)))),
@@ -39,18 +41,15 @@ const unionVarRefs = (figmaTokens, pick, prefix) => {
   return Object.fromEntries(names.map((name) => [name, `var(--${prefix}-${name})`]));
 };
 
-// Utility function to create a color scale from a token group with a given prefix.
 const colorScale = (tokens, prefix) =>
   Object.fromEntries(
     Object.entries(tokenValues(tokens)).map(([name, value]) => [name.replace(`${prefix}-`, ''), value]),
   );
-// Utility function to create a color palette from a token group, resolving Figma references.
 const colorPalette = (figmaTokens, tokens) =>
   Object.fromEntries(
     Object.entries(tokenValues(tokens)).map(([name, value]) => [name, resolveTokenReference(figmaTokens, value)]),
   );
 
-// Utility function to extract RGB and alpha channels from a hex color value.
 const colorChannels = (value) => {
   const match = /^#([\da-f]{6})([\da-f]{2})?$/i.exec(value);
   if (!match) throw new Error(`Unsupported color token: ${value}`);
@@ -60,7 +59,6 @@ const colorChannels = (value) => {
   };
 };
 
-// Utility function to composite a foreground color over a background color, accounting for alpha transparency.
 const compositeColor = (foreground, background) => {
   const fg = colorChannels(foreground);
   const bg = colorChannels(background);
@@ -73,20 +71,122 @@ const compositeColor = (foreground, background) => {
     .join('')}`;
 };
 
+const linearChannel = (value) => {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+};
+
+const luminance = (rgb) =>
+  0.2126 * linearChannel(rgb[0]) + 0.7152 * linearChannel(rgb[1]) + 0.0722 * linearChannel(rgb[2]);
+
+const contrastRatio = (foreground, background) => {
+  const first = luminance(foreground);
+  const second = luminance(background);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+};
+
+const mixColor = (foreground, target, amount) =>
+  foreground.map((channel, index) => Math.round(channel + (target[index] - channel) * amount));
+
+const hexColor = (rgb) =>
+  `#${rgb.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+
+const accessibleColor = (base, backgrounds, minimum, black, white) => {
+  const original = colorChannels(base).rgb;
+  const backgroundRgb = backgrounds.map((background) => colorChannels(background).rgb);
+  const targets = [colorChannels(black).rgb, colorChannels(white).rgb];
+
+  // Keep the first black/white mixture nearest the original.
+  for (let step = 0; step <= 255; step++) {
+    for (const target of targets) {
+      const candidate = mixColor(original, target, step / 255);
+      if (backgroundRgb.every((background) => contrastRatio(candidate, background) >= minimum)) {
+        return hexColor(candidate);
+      }
+    }
+  }
+
+  throw new Error(`Unable to derive a ${minimum}:1 accessible color from ${base}.`);
+};
+
 const themeColors = (figmaTokens, mode) => {
   const variables = figmaTokens.Variables[mode];
   const theme = tokenValues(variables.Theme);
   const misc = tokenValues(variables.Misc);
   const palette = colorPalette(figmaTokens, variables['Color-Palette']);
-  const toneNames = ['primary', 'secondary', 'error', 'warning', 'info', 'success'];
+  const surfaces = [misc.paper, misc['body-bg']];
+  const hoverSurfaces = surfaces.map((surface) => compositeColor(theme['action-hover'], surface));
+  const textSurfaces = [...surfaces, ...hoverSurfaces];
+  const semanticText = {
+    primary: accessibleColor(
+      theme['text-primary'],
+      textSurfaces,
+      textContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    ),
+    secondary: accessibleColor(
+      theme['text-secondary'],
+      textSurfaces,
+      textContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    ),
+    muted: accessibleColor(
+      theme['text-subtitle'],
+      textSurfaces,
+      textContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    ),
+  };
   for (const tone of toneNames) {
     const main = palette[`${tone}-main`];
-    palette[`${tone}-contrast`] = misc['bg-white'];
-    palette[`${tone}-graphic`] = main;
+    const dark = palette[`${tone}-dark`];
+    const toneTextSurfaces = [
+      ...surfaces,
+      ...tintShadeNames.flatMap((shade) =>
+        surfaces.map((surface) => compositeColor(palette[`${tone}-${shade}`], surface)),
+      ),
+      ...hoverSurfaces,
+    ];
+
+    palette[`${tone}-contrast`] = accessibleColor(
+      main,
+      [main],
+      textContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    );
+    palette[`${tone}-dark-contrast`] = accessibleColor(
+      dark,
+      [dark],
+      textContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    );
+    palette[`${tone}-graphic`] = accessibleColor(
+      main,
+      toneTextSurfaces,
+      graphicContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    );
     palette[`${tone}-surface`] = compositeColor(palette[`${tone}-opacity-light`], misc.paper);
-    palette[`${tone}-text`] = main;
-    palette[`${tone}-outline-text`] = main;
-    palette[`${tone}-button-text`] = main;
+    palette[`${tone}-text`] = accessibleColor(
+      main,
+      toneTextSurfaces,
+      textContrastMinimum,
+      misc['bg-black'],
+      misc['bg-white'],
+    );
+    palette[`${tone}-outline-text`] = palette[`${tone}-text`];
+    palette[`${tone}-button-text`] = palette[`${tone}-text`];
+
+    if (solidToneNames.has(tone)) {
+      palette[`${tone}-solid-contrast`] = misc['bg-white'];
+      palette[`${tone}-solid-dark-contrast`] = misc['bg-white'];
+    }
   }
   const primitives = figmaTokens.Primitives[mode];
 
@@ -109,9 +209,7 @@ const themeColors = (figmaTokens, mode) => {
       'bg-linkedin': misc['bg-linkedin'],
     },
     text: {
-      primary: theme['text-primary'],
-      secondary: theme['text-secondary'],
-      muted: theme['text-subtitle'],
+      ...semanticText,
       disabled: theme['text-disabled'],
     },
     border: {
@@ -155,7 +253,6 @@ const colorVariablesForMode = (figmaTokens, mode) => {
   return flatten(themeColors(figmaTokens, mode), [], {});
 };
 
-// It connects Tailwind color utilities to theme-switchable CSS variables.
 const adaptiveColors = (figmaTokens) => {
   const modes = Object.keys(figmaTokens.Variables);
   const defaultMode = modes.includes('Pulse') ? 'Pulse' : modes[0];
@@ -169,7 +266,6 @@ const adaptiveColors = (figmaTokens) => {
   return build(themeColors(figmaTokens, defaultMode), []);
 };
 
-// Turns dimension tokens into a simpler key/value map for Tailwind utilities.
 const dimensionScale = (tokens) =>
   Object.fromEntries(
     Object.entries(tokenValues(tokens)).map(([name, value]) => [
@@ -178,18 +274,14 @@ const dimensionScale = (tokens) =>
     ]),
   );
 
-// It gets each theme’s dimension tokens, cleans their names with dimensionScale, then uses unionVarRefs to include keys found across all themes.
-// Returns a map of CSS variable references for the given dimension primitive and theme mode.
 const dimensions = (figmaTokens, primitiveName, variablePrefix) =>
   unionVarRefs(figmaTokens, (primitives) => dimensionScale(primitives[primitiveName]), variablePrefix);
 
-// Generates CSS variable references for dimension tokens for a specific theme mode.
 const dimensionVariablesForMode = (figmaTokens, mode) => ({
   ...toVars(dimensionScale(figmaTokens.Primitives[mode].Gap), 'spacing'),
   ...toVars(dimensionScale(figmaTokens.Primitives[mode]['Border-Radius']), 'radius'),
 });
 
-// Generates CSS variable references for typography tokens for a specific theme mode.
 const typographyVariablesForMode = (figmaTokens, mode) => {
   const typography = figmaTokens.Primitives[mode].Typography;
 
@@ -201,11 +293,9 @@ const typographyVariablesForMode = (figmaTokens, mode) => {
   };
 };
 
-// Generates CSS variable references for a specific scale (e.g., font-size) across all themes.
 const scaleUtilities = (figmaTokens, scaleName) =>
   unionVarRefs(figmaTokens, (primitives) => tokenValues(primitives.Typography[scaleName]), scaleName);
 
-// The preset writes these variables under each theme class.
 const variablesForMode = (figmaTokens, mode) => ({
   ...typographyVariablesForMode(figmaTokens, mode),
   ...dimensionVariablesForMode(figmaTokens, mode),

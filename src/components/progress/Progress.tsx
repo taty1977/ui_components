@@ -29,7 +29,11 @@ export function LinearProgress({ value, tone = 'primary', className, ...props }:
     >
       <span
         aria-hidden="true"
-        className={cn('block h-full rounded-full', styles.default, value === undefined && 'motion-safe:animate-pulse')}
+        className={cn(
+          'block h-full rounded-full',
+          styles.graphicBackground,
+          value === undefined && 'motion-safe:animate-pulse',
+        )}
         style={{ width: value === undefined ? '50%' : `${value}%` }}
       />
     </span>
@@ -57,7 +61,7 @@ export function CircularProgress({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={value}
-      className={cn('inline-flex', styles.text, value === undefined && 'motion-safe:animate-spin', className)}
+      className={cn('inline-flex', styles.graphicText, value === undefined && 'motion-safe:animate-spin', className)}
       style={{ ...style, width: size, height: size }}
     >
       <svg viewBox="0 0 40 40" className="size-full -rotate-90" aria-hidden="true">

@@ -7,7 +7,7 @@ describe('Slider', () => {
     render(<Slider label="Volume" min={0} max={100} defaultValue={25} tone="success" onChange={onChange} />);
     const slider = screen.getByRole('slider', { name: 'Volume' });
     expect(slider).toHaveValue('25');
-    expect(slider).toHaveStyle({ accentColor: 'var(--palette-success-main)' });
+    expect(slider).toHaveStyle({ accentColor: 'var(--palette-success-graphic)' });
     fireEvent.change(slider, { target: { value: '60' } });
     expect(slider).toHaveValue('60');
     expect(onChange).toHaveBeenCalledOnce();

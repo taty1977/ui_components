@@ -94,12 +94,17 @@ describe('Table', () => {
     expect(screen.getByRole('cell', { name: 'Ada Lovelace' })).toBeVisible();
   });
 
-  test.each(paletteTones)('uses the original foreground for %s solid header separators', (tone) => {
+  test.each(paletteTones)('uses an accessible foreground for %s solid header separators', (tone) => {
     render(<Table columns={columns} data={rows} variant="filled" tone={tone} showColumnBorders />);
+    const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
 
     for (const header of screen.getAllByRole('columnheader')) {
-      expect(header).toHaveClass(`text-palette-${tone}-contrast`);
-      expect(header.style.borderColor).toBe(`var(--palette-${tone}-contrast)`);
+      expect(header).toHaveClass(
+        `text-palette-${tone}-${solidTone ? 'solid-contrast' : 'contrast'}`,
+      );
+      expect(header.style.borderColor).toBe(
+        `var(--palette-${tone}-${solidTone ? 'solid-contrast' : 'contrast'})`,
+      );
     }
   });
 
@@ -367,16 +372,16 @@ describe('Table', () => {
 
     expect(container.firstChild).toHaveAttribute('data-tone', 'primary');
     expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveClass(
-      'bg-palette-primary-main',
-      'text-palette-primary-contrast',
+      'bg-palette-primary-solid',
+      'text-palette-primary-solid-contrast',
     );
     expect(screen.getByRole('region')).toHaveClass('border-palette-primary-graphic');
 
     rerender(<Table columns={columns} data={rows} variant="secondary" />);
     expect(container.firstChild).toHaveAttribute('data-tone', 'secondary');
     expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveClass(
-      'bg-palette-secondary-main',
-      'text-palette-secondary-contrast',
+      'bg-palette-secondary-solid',
+      'text-palette-secondary-solid-contrast',
     );
     expect(screen.getByRole('region')).toHaveClass('border-palette-secondary-graphic');
   });
@@ -385,15 +390,15 @@ describe('Table', () => {
     [
       'primary',
       'border-palette-primary-graphic',
-      'bg-palette-primary-main',
-      'text-palette-primary-contrast',
+      'bg-palette-primary-solid',
+      'text-palette-primary-solid-contrast',
       'text-palette-primary-text',
     ],
     [
       'secondary',
       'border-palette-secondary-graphic',
-      'bg-palette-secondary-main',
-      'text-palette-secondary-contrast',
+      'bg-palette-secondary-solid',
+      'text-palette-secondary-solid-contrast',
       'text-palette-secondary-text',
     ],
     [
@@ -414,8 +419,9 @@ describe('Table', () => {
       expect(container.firstChild).toHaveClass('border-table-divider');
       expect(screen.getByRole('region')).toHaveClass(borderClass);
       expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveClass(surfaceClass, contrastClass);
+      const solidTone = tone !== 'info';
       expect(screen.getByRole('columnheader', { name: 'Name' }).style.borderColor).toBe(
-        `var(--palette-${tone}-contrast)`,
+        `var(--palette-${tone}-${solidTone ? 'solid-contrast' : 'contrast'})`,
       );
       expect(screen.getByRole('button', { name: 'Previous' })).toHaveClass(textClass);
     },

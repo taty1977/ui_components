@@ -22,9 +22,14 @@ describe('Accordion', () => {
     async (variant) => {
       const { user } = renderWithUser(<Accordion items={testItems} variant={variant} tone="info" />);
       const button = screen.getByRole('button', { name: /panel one/i });
-      expect(button).toHaveClass('border', 'border-palette-info-main', 'text-palette-info-outline-text', 'rounded-md');
+      expect(button).toHaveClass(
+        'border',
+        'border-palette-info-graphic',
+        'text-palette-info-outline-text',
+        'rounded-md',
+      );
       await user.click(button);
-      expect(button).toHaveClass('border-palette-info-main', 'rounded-t-md');
+      expect(button).toHaveClass('border-palette-info-graphic', 'rounded-t-md');
       expect(button).not.toHaveClass('rounded-md');
       await user.click(button);
       expect(button).toHaveClass('rounded-md');
@@ -35,7 +40,7 @@ describe('Accordion', () => {
     render(<Accordion items={testItems} />);
     const button = screen.getByRole('button', { name: /panel one/i });
 
-    expect(button).toHaveClass('bg-palette-primary-main', 'text-palette-primary-contrast');
+    expect(button).toHaveClass('bg-palette-primary-solid', 'text-palette-primary-solid-contrast');
     expect(button).toHaveClass('focus-visible:-outline-offset-2', 'focus-visible:outline-current');
   });
 
@@ -99,7 +104,7 @@ describe('Accordion', () => {
       'focus-visible:outline-current',
     );
     expect(button.parentElement).toHaveClass('rounded-md');
-    if (variant === 'outline') expect(button).toHaveClass('border', 'border-palette-info-main');
+    if (variant === 'outline') expect(button).toHaveClass('border', 'border-palette-info-graphic');
   });
 
   test.each(paletteTones)('uses the same header font weight for the %s tone', (tone) => {

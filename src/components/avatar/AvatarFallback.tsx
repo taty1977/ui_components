@@ -13,7 +13,7 @@ export default function AvatarFallback({ name, sizePx }: AvatarFallbackProps) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-full items-center justify-center rounded-full bg-action-selected font-bold text-palette-primary-main"
+      className="flex size-full items-center justify-center rounded-full bg-action-selected font-bold text-palette-primary-text"
       style={{ fontSize: Math.round(sizePx * 0.4) }}
     >
       {initials}

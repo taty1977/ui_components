@@ -11,13 +11,14 @@ describe('Alert', () => {
         Message
       </Alert>,
     );
-    expect(screen.getByRole('alert')).toHaveClass(`bg-palette-${tone}-main`);
+    const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
+    expect(screen.getByRole('alert')).toHaveClass(`bg-palette-${tone}-${solidTone ? 'solid' : 'main'}`);
     rerender(
       <Alert tone={tone} variant="outline">
         Message
       </Alert>,
     );
-    expect(screen.getByRole('alert')).toHaveClass(`border-palette-${tone}-main`);
+    expect(screen.getByRole('alert')).toHaveClass(`border-palette-${tone}-graphic`);
     rerender(
       <Alert tone={tone} variant="text">
         Message

@@ -1,10 +1,8 @@
 import { useId, useState, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cn } from '../../utils/cn';
-import { toneVar, type PaletteShade } from '../../themes/paletteTones';
+import { toneVar } from '../../themes/paletteTones';
 import {
-  componentVariantAppearances,
   resolveVariantTone,
-  type ComponentAppearance,
   type ComponentSize,
   type ComponentTone,
   type ComponentVariant,
@@ -42,13 +40,7 @@ export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   getAriaValueText?: (value: number) => string;
 }
 
-// Native ranges are themed through accent-color; appearances map to tone shades.
-const appearanceShades: Record<ComponentAppearance, PaletteShade> = {
-  default: 'main',
-  label: 'opacity-main',
-  outline: 'graphic',
-  text: 'text',
-};
+// Native range controls use the accessible palette graphic color.
 const controlSizeClasses: Record<ComponentSize, string> = {
   default: 'h-5',
   sm: 'h-4',
@@ -92,7 +84,6 @@ export default function Slider({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const accent = resolveVariantTone(variant, tone);
-  const appearance = componentVariantAppearances[variant];
   const minValue = Number(min);
   const maxValue = Number(max);
   const [localValue, setLocalValue] = useState(defaultValue ?? '');
@@ -185,7 +176,7 @@ export default function Slider({
               setLocalValue(event.target.value);
               onChange?.(event);
             }}
-            style={{ accentColor: toneVar(accent, appearanceShades[appearance]), ...style }}
+            style={{ accentColor: toneVar(accent, 'graphic'), ...style }}
             className={cn(
               'cursor-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
               // Modern engines lay out vertical ranges via writing-mode; rtl keeps the max at the top.

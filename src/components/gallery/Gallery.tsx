@@ -181,7 +181,7 @@ export default function Gallery({
                           title="Visit project"
                           className={cn(
                             hoverActionClasses,
-                            'inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-palette-primary-dark focus:bg-palette-primary-dark focus-visible:outline-palette-primary-graphic',
+                            'inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-palette-primary-solid-dark hover:text-palette-primary-solid-dark-contrast focus:bg-palette-primary-solid-dark focus:text-palette-primary-solid-dark-contrast focus-visible:outline-palette-primary-graphic',
                             paletteToneStyles.primary.default,
                             paletteToneStyles.primary.defaultText,
                           )}

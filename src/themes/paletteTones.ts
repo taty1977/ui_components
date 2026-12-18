@@ -18,6 +18,8 @@ export type PaletteToneStyles = {
   outlineText: string;
   buttonText: string;
   mainBorder: string;
+  graphicBackground: string;
+  graphicText: string;
   /** Faint tint on hover/active/focus (enabled elements only). */
   subtleState: string;
   /** Form-field border with hover/focus-within states. */
@@ -29,10 +31,10 @@ export type PaletteToneStyles = {
 // Tailwind only generates classes it finds as complete literals, so every class stays spelled out.
 export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
   primary: {
-    default: 'bg-palette-primary-main',
+    default: 'bg-palette-primary-solid',
     defaultState:
-      'enabled:hover:bg-palette-primary-dark enabled:active:bg-palette-primary-dark enabled:focus:bg-palette-primary-dark focus-visible:outline-palette-primary-graphic',
-    defaultText: 'text-palette-primary-contrast',
+      'enabled:hover:bg-palette-primary-solid-dark enabled:hover:text-palette-primary-solid-dark-contrast enabled:active:bg-palette-primary-solid-dark enabled:active:text-palette-primary-solid-dark-contrast enabled:focus:bg-palette-primary-solid-dark enabled:focus:text-palette-primary-solid-dark-contrast focus-visible:outline-palette-primary-graphic',
+    defaultText: 'text-palette-primary-solid-contrast',
     label: 'bg-palette-primary-opacity-light',
     labelState:
       'enabled:hover:bg-palette-primary-opacity-main enabled:active:bg-palette-primary-opacity-main enabled:focus:bg-palette-primary-opacity-main',
@@ -40,7 +42,9 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     text: 'text-palette-primary-text',
     outlineText: 'text-palette-primary-outline-text',
     buttonText: 'text-palette-primary-button-text',
-    mainBorder: 'border-palette-primary-main',
+    mainBorder: 'border-palette-primary-graphic',
+    graphicBackground: 'bg-palette-primary-graphic',
+    graphicText: 'text-palette-primary-graphic',
     subtleState:
       'enabled:hover:bg-palette-primary-opacity-lighter enabled:active:bg-palette-primary-opacity-lighter enabled:focus:bg-palette-primary-opacity-lighter',
     fieldBorder:
@@ -48,10 +52,10 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     notchBorder: 'border-palette-primary-graphic group-hover:border-palette-primary-graphic',
   },
   secondary: {
-    default: 'bg-palette-secondary-main',
+    default: 'bg-palette-secondary-solid',
     defaultState:
-      'enabled:hover:bg-palette-secondary-dark enabled:active:bg-palette-secondary-dark enabled:focus:bg-palette-secondary-dark focus-visible:outline-palette-secondary-graphic',
-    defaultText: 'text-palette-secondary-contrast',
+      'enabled:hover:bg-palette-secondary-solid-dark enabled:hover:text-palette-secondary-solid-dark-contrast enabled:active:bg-palette-secondary-solid-dark enabled:active:text-palette-secondary-solid-dark-contrast enabled:focus:bg-palette-secondary-solid-dark enabled:focus:text-palette-secondary-solid-dark-contrast focus-visible:outline-palette-secondary-graphic',
+    defaultText: 'text-palette-secondary-solid-contrast',
     label: 'bg-palette-secondary-opacity-light',
     labelState:
       'enabled:hover:bg-palette-secondary-opacity-main enabled:active:bg-palette-secondary-opacity-main enabled:focus:bg-palette-secondary-opacity-main',
@@ -59,7 +63,9 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     text: 'text-palette-secondary-text',
     outlineText: 'text-palette-secondary-outline-text',
     buttonText: 'text-palette-secondary-button-text',
-    mainBorder: 'border-palette-secondary-main',
+    mainBorder: 'border-palette-secondary-graphic',
+    graphicBackground: 'bg-palette-secondary-graphic',
+    graphicText: 'text-palette-secondary-graphic',
     subtleState:
       'enabled:hover:bg-palette-secondary-opacity-lighter enabled:active:bg-palette-secondary-opacity-lighter enabled:focus:bg-palette-secondary-opacity-lighter',
     fieldBorder:
@@ -67,10 +73,10 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     notchBorder: 'border-palette-secondary-graphic group-hover:border-palette-secondary-graphic',
   },
   error: {
-    default: 'bg-palette-error-main',
+    default: 'bg-palette-error-solid',
     defaultState:
-      'enabled:hover:bg-palette-error-dark enabled:active:bg-palette-error-dark enabled:focus:bg-palette-error-dark focus-visible:outline-palette-error-graphic',
-    defaultText: 'text-palette-error-contrast',
+      'enabled:hover:bg-palette-error-solid-dark enabled:hover:text-palette-error-solid-dark-contrast enabled:active:bg-palette-error-solid-dark enabled:active:text-palette-error-solid-dark-contrast enabled:focus:bg-palette-error-solid-dark enabled:focus:text-palette-error-solid-dark-contrast focus-visible:outline-palette-error-graphic',
+    defaultText: 'text-palette-error-solid-contrast',
     label: 'bg-palette-error-opacity-light',
     labelState:
       'enabled:hover:bg-palette-error-opacity-main enabled:active:bg-palette-error-opacity-main enabled:focus:bg-palette-error-opacity-main',
@@ -78,7 +84,9 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     text: 'text-palette-error-text',
     outlineText: 'text-palette-error-outline-text',
     buttonText: 'text-palette-error-button-text',
-    mainBorder: 'border-palette-error-main',
+    mainBorder: 'border-palette-error-graphic',
+    graphicBackground: 'bg-palette-error-graphic',
+    graphicText: 'text-palette-error-graphic',
     subtleState:
       'enabled:hover:bg-palette-error-opacity-lighter enabled:active:bg-palette-error-opacity-lighter enabled:focus:bg-palette-error-opacity-lighter',
     fieldBorder:
@@ -88,7 +96,7 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
   warning: {
     default: 'bg-palette-warning-main',
     defaultState:
-      'enabled:hover:bg-palette-warning-dark enabled:active:bg-palette-warning-dark enabled:focus:bg-palette-warning-dark focus-visible:outline-palette-warning-graphic',
+      'enabled:hover:bg-palette-warning-dark enabled:hover:text-palette-warning-dark-contrast enabled:active:bg-palette-warning-dark enabled:active:text-palette-warning-dark-contrast enabled:focus:bg-palette-warning-dark enabled:focus:text-palette-warning-dark-contrast focus-visible:outline-palette-warning-graphic',
     defaultText: 'text-palette-warning-contrast',
     label: 'bg-palette-warning-opacity-light',
     labelState:
@@ -97,7 +105,9 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     text: 'text-palette-warning-text',
     outlineText: 'text-palette-warning-outline-text',
     buttonText: 'text-palette-warning-button-text',
-    mainBorder: 'border-palette-warning-main',
+    mainBorder: 'border-palette-warning-graphic',
+    graphicBackground: 'bg-palette-warning-graphic',
+    graphicText: 'text-palette-warning-graphic',
     subtleState:
       'enabled:hover:bg-palette-warning-opacity-lighter enabled:active:bg-palette-warning-opacity-lighter enabled:focus:bg-palette-warning-opacity-lighter',
     fieldBorder:
@@ -107,7 +117,7 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
   info: {
     default: 'bg-palette-info-main',
     defaultState:
-      'enabled:hover:bg-palette-info-dark enabled:active:bg-palette-info-dark enabled:focus:bg-palette-info-dark focus-visible:outline-palette-info-graphic',
+      'enabled:hover:bg-palette-info-dark enabled:hover:text-palette-info-dark-contrast enabled:active:bg-palette-info-dark enabled:active:text-palette-info-dark-contrast enabled:focus:bg-palette-info-dark enabled:focus:text-palette-info-dark-contrast focus-visible:outline-palette-info-graphic',
     defaultText: 'text-palette-info-contrast',
     label: 'bg-palette-info-opacity-light',
     labelState:
@@ -116,7 +126,9 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     text: 'text-palette-info-text',
     outlineText: 'text-palette-info-outline-text',
     buttonText: 'text-palette-info-button-text',
-    mainBorder: 'border-palette-info-main',
+    mainBorder: 'border-palette-info-graphic',
+    graphicBackground: 'bg-palette-info-graphic',
+    graphicText: 'text-palette-info-graphic',
     subtleState:
       'enabled:hover:bg-palette-info-opacity-lighter enabled:active:bg-palette-info-opacity-lighter enabled:focus:bg-palette-info-opacity-lighter',
     fieldBorder:
@@ -126,7 +138,7 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
   success: {
     default: 'bg-palette-success-main',
     defaultState:
-      'enabled:hover:bg-palette-success-dark enabled:active:bg-palette-success-dark enabled:focus:bg-palette-success-dark focus-visible:outline-palette-success-graphic',
+      'enabled:hover:bg-palette-success-dark enabled:hover:text-palette-success-dark-contrast enabled:active:bg-palette-success-dark enabled:active:text-palette-success-dark-contrast enabled:focus:bg-palette-success-dark enabled:focus:text-palette-success-dark-contrast focus-visible:outline-palette-success-graphic',
     defaultText: 'text-palette-success-contrast',
     label: 'bg-palette-success-opacity-light',
     labelState:
@@ -135,7 +147,9 @@ export const paletteToneStyles: Record<PaletteTone, PaletteToneStyles> = {
     text: 'text-palette-success-text',
     outlineText: 'text-palette-success-outline-text',
     buttonText: 'text-palette-success-button-text',
-    mainBorder: 'border-palette-success-main',
+    mainBorder: 'border-palette-success-graphic',
+    graphicBackground: 'bg-palette-success-graphic',
+    graphicText: 'text-palette-success-graphic',
     subtleState:
       'enabled:hover:bg-palette-success-opacity-lighter enabled:active:bg-palette-success-opacity-lighter enabled:focus:bg-palette-success-opacity-lighter',
     fieldBorder:
@@ -149,7 +163,19 @@ export const mapPaletteTones = <T>(pick: (styles: PaletteToneStyles) => T): Reco
   Object.fromEntries(paletteTones.map((tone) => [tone, pick(paletteToneStyles[tone])])) as Record<PaletteTone, T>;
 
 export type PaletteShade =
-  'main' | 'dark' | 'graphic' | 'contrast' | 'text' | 'surface' | 'opacity-light' | 'opacity-main' | 'opacity-lighter';
+  | 'main'
+  | 'dark'
+  | 'graphic'
+  | 'contrast'
+  | 'text'
+  | 'surface'
+  | 'solid'
+  | 'solid-dark'
+  | 'solid-contrast'
+  | 'solid-dark-contrast'
+  | 'opacity-light'
+  | 'opacity-main'
+  | 'opacity-lighter';
 
 /** CSS variable reference for a tone shade, e.g. `var(--palette-primary-main)`. */
 export const toneVar = (tone: PaletteTone, shade: PaletteShade = 'main'): string => `var(--palette-${tone}-${shade})`;

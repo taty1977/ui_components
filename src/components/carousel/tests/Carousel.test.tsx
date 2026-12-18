@@ -142,7 +142,7 @@ describe('Carousel', () => {
   test.each([
     ['default', 'bg-palette-info-main', 'text-palette-info-contrast'],
     ['label', 'bg-palette-info-opacity-light', 'text-palette-info-text'],
-    ['outline', 'border-palette-info-main', 'text-palette-info-outline-text'],
+    ['outline', 'border-palette-info-graphic', 'text-palette-info-outline-text'],
     ['text', 'bg-transparent', 'text-palette-info-button-text'],
   ] as const)('applies the %s appearance to the frame and inline and modal controls', async (variant, bg, text) => {
     const user = userEvent.setup();
@@ -162,13 +162,15 @@ describe('Carousel', () => {
 
   test.each(paletteTones)('applies the %s tone to controls, active thumbnails, indicators, and badges', (tone) => {
     render(<Carousel images={[{ ...images[0], badge: 'New' }, images[1]]} variant="label" tone={tone} />);
+    const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
+    const fill = solidTone ? 'solid' : 'main';
     expect(screen.getByRole('button', { name: 'Next image' })).toHaveClass(`bg-palette-${tone}-opacity-light`);
     expect(screen.getByRole('button', { name: 'Select Image one' })).toHaveClass(
       `text-palette-${tone}-text`,
       'ring-current',
     );
-    expect(screen.getByRole('button', { name: 'Go to image 1' })).toHaveClass(`bg-palette-${tone}-main`);
-    expect(screen.getByText('New')).toHaveClass(`bg-palette-${tone}-main`);
+    expect(screen.getByRole('button', { name: 'Go to image 1' })).toHaveClass(`bg-palette-${tone}-${fill}`);
+    expect(screen.getByText('New')).toHaveClass(`bg-palette-${tone}-${fill}`);
   });
 
   test.each(['primary', 'secondary'] as const)('preserves legacy %s neutral surfaces and controls', (variant) => {
@@ -188,9 +190,10 @@ describe('Carousel', () => {
 
   test.each(paletteTones)('pairs the %s solid empty-state background and foreground', (tone) => {
     render(<Carousel images={[]} variant="default" tone={tone} />);
+    const solidTone = tone === 'primary' || tone === 'secondary' || tone === 'error';
     expect(screen.getByText(/no product images available/i)).toHaveClass(
-      `bg-palette-${tone}-main`,
-      `text-palette-${tone}-contrast`,
+      `bg-palette-${tone}-${solidTone ? 'solid' : 'main'}`,
+      `text-palette-${tone}-${solidTone ? 'solid-contrast' : 'contrast'}`,
     );
   });
 

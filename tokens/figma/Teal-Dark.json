@@ -183,6 +183,14 @@
         "$value": "{Primitives.Teal-Dark.Color.Error.error-400}",
         "$description": "Used for alert component"
       },
+      "error-solid": {
+        "$value": "#bb5555",
+        "$description": "Error fill with accessible white text"
+      },
+      "error-solid-dark": {
+        "$value": "#a54b4b",
+        "$description": "Dark error fill with accessible white text"
+      },
       "error-light": {
         "$value": "{Primitives.Teal-Dark.Color.Error.error-300}",
         "$description": "Alternative light shade"
@@ -210,6 +218,14 @@
         "$value": "{Primitives.Teal-Dark.Color.Secondary.secondary-400}",
         "$description": "Secondary color used by most components"
       },
+      "secondary-solid": {
+        "$value": "#6b7685",
+        "$description": "Secondary fill with accessible white text"
+      },
+      "secondary-solid-dark": {
+        "$value": "#5e6875",
+        "$description": "Dark secondary fill with accessible white text"
+      },
       "secondary-light": {
         "$value": "{Primitives.Teal-Dark.Color.Secondary.secondary-300}",
         "$description": "Alternative light shade"
@@ -236,6 +252,14 @@
       "primary-main": {
         "$value": "{Primitives.Teal-Dark.Color.Primary.primary-400}",
         "$description": "Main color used by most components"
+      },
+      "primary-solid": {
+        "$value": "#1c8376",
+        "$description": "Primary fill with accessible white text"
+      },
+      "primary-solid-dark": {
+        "$value": "#197368",
+        "$description": "Dark primary fill with accessible white text"
       },
       "primary-light": {
         "$value": "{Primitives.Teal-Dark.Color.Primary.primary-300}",
